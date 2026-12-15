@@ -4,7 +4,9 @@
 
 > O dinheiro se concentra num lugar; o hábito, não.
 
-![Abertura: o mapa do Ceará levanta em 3D, uma coluna por município](docs/img/01-abertura.png)
+**[Ver a reportagem online](https://nicolasdev-web.github.io/Pix_ceara/)** · **[Assistir ao teaser (24 s)](https://nicolasdev-web.github.io/Pix_ceara/video/)**
+
+[![Teaser de 24 segundos: clique para assistir](site/video/poster.jpg)](https://nicolasdev-web.github.io/Pix_ceara/video/)
 
 ## O que a reportagem mostra
 
@@ -75,7 +77,9 @@ site/
     js/app.js                 cenas, rolagem, busca, tabela
   dados/                      Pix + população e malha dos municípios
   vendor/, fonts/             D3, Three.js e fontes locais
+  video/                      teaser de 24 s (MP4 + página + pôster)
 scripts/                      coleta de dados (Banco Central + IBGE)
+.github/workflows/            publicação automática no GitHub Pages
 docs/                         ficha do projeto, narrativa, guia visual, referências e dados
 ```
 
@@ -107,7 +111,12 @@ Detalhes, fórmulas e uma armadilha da API do Banco Central (o parâmetro `DataB
 
 ## Publicar
 
-A pasta `site/` pode ser publicada como está no GitHub Pages, na Vercel ou na Netlify (diretório raiz: `site`).
+O site é publicado automaticamente no **GitHub Pages** a cada push na `main`, pelo workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml), que envia a pasta `site/` como está (sem build):
+
+- Reportagem: <https://nicolasdev-web.github.io/Pix_ceara/>
+- Teaser em vídeo: <https://nicolasdev-web.github.io/Pix_ceara/video/>
+
+A pasta `site/` também pode ser publicada na Vercel ou na Netlify (diretório raiz: `site`).
 
 ## Créditos e licenças de terceiros
 
