@@ -79,6 +79,8 @@ site/
   vendor/, fonts/             D3, Three.js e fontes locais
   video/                      teaser de 24 s (MP4 + página + pôster)
 scripts/                      coleta de dados (Banco Central + IBGE)
+  video/                      código que gera o vídeo de divulgação (página animada, render, música)
+social/                       material de divulgação: vídeo de 35 s (4:5), texto do post e carrossel em PDF
 .github/workflows/            publicação automática no GitHub Pages
 docs/                         ficha do projeto, narrativa, guia visual, referências e dados
 ```

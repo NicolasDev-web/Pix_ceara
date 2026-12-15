@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>vídeo 4:5 — relatório animado</title>
+<link rel="stylesheet" href="/site/css/fonts.css">
+<style>
+  :root { --fundo:#EEF3F0; --tinta:#14323A; --suave:#46636A; --teal:#0E8A7D; --tealt:#0B6F65; --ouro:#E8A33D; --ourot:#9A5E10; --claro:#A9D3CB; --chao:#DCE9E5; --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:var(--fundo); }
+  body { font-family:var(--sans); color:var(--tinta); -webkit-font-smoothing:antialiased; position:relative; }
+  .abs { position:absolute; }
+  #barra { position:absolute; left:0; top:0; height:8px; width:1080px; background:var(--ouro); transform-origin:left; transform:scaleX(0); }
+  #marca { left:80px; top:50px; font:500 34px/1 var(--serif); opacity:.88; }
+  #marca em { font-style:italic; color:var(--tealt); }
+  #fonte { left:80px; bottom:44px; font:500 24px/1 var(--sans); color:var(--suave); letter-spacing:.02em; }
+  .cena { position:absolute; inset:0; opacity:0; }
+  .k { font:700 26px/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--tealt); }
+  .h { font:600 76px/1.05 var(--serif); letter-spacing:-.012em; }
+  .h em { font-style:italic; font-weight:500; color:var(--tealt); }
+  .h b { font-weight:600; }
+  .p { font:400 38px/1.4 var(--sans); color:var(--suave); }
+  .num { font:600 200px/1 var(--serif); letter-spacing:-.03em; color:var(--tealt); }
+  .rv { will-change:opacity, transform; }
+  svg { display:block; overflow:visible; }
+  .leg b { display:block; font:600 92px/1 var(--serif); letter-spacing:-.02em; }
+  .leg span { display:block; margin-top:6px; font:500 30px/1.2 var(--sans); color:var(--suave); }
+  #campo { width:630px; height:112px; background:#fff; border:3px solid var(--tinta); border-radius:22px; padding:0 34px; display:flex; align-items:center; font:400 46px/1 var(--sans); }
+  #campo .ph { color:#7C9399; } #campo .cur { display:inline-block; width:3px; height:54px; background:var(--tinta); margin-left:3px; }
+  #botao { width:270px; height:112px; white-space:nowrap; border:3px solid var(--tinta); border-radius:22px; display:flex; align-items:center; justify-content:center; font:600 29px/1 var(--sans); background:var(--fundo); }
+  #cartao { background:#fff; border-radius:34px; box-shadow:0 18px 60px rgba(20,50,58,.12); padding:50px 54px; }
+  #cartao h3 { font:600 76px/1 var(--serif); letter-spacing:-.01em; }
+  #pilula { background:var(--ouro); color:var(--tinta); font:800 46px/1 var(--sans); padding:30px 50px; border-radius:999px; box-shadow:0 16px 44px rgba(232,163,61,.35); display:inline-block; }
+</style>
+</head>
+<body>
+<div id="barra"></div>
+<div id="marca" class="abs">Pix no <em>Ceará</em></div>
+<div id="fonte" class="abs">Dados abertos · Banco Central e IBGE</div>
+
+<!-- 0 · título -->
+<div id="c0" class="cena">
+  <div class="abs k rv" id="c0k" style="left:80px;top:250px">Reportagem animada · 184 cidades</div>
+  <div class="abs h rv" id="c0h" style="left:80px;top:312px;font-size:136px;line-height:1.01;font-weight:600">Como o Ceará<br><em>usa o Pix</em></div>
+  <div class="abs p rv" id="c0p" style="left:80px;top:610px">Seis anos de dados, cidade por cidade.</div>
+  <svg id="m0" class="abs" style="left:80px;top:700px" width="920" height="540"></svg>
+</div>
+
+<!-- 1 · o dinheiro -->
+<div id="c1" class="cena">
+  <div class="abs k rv" id="c1k" style="left:80px;top:170px">1 · O dinheiro</div>
+  <div class="abs p rv" id="c1p" style="left:80px;top:232px;font-size:44px;color:var(--tinta)">Em novembro de 2026, o Ceará recebeu por Pix</div>
+  <div class="abs num rv" id="c1n" style="left:74px;top:300px"></div>
+  <svg id="g1" class="abs" style="left:80px;top:590px" width="920" height="640"></svg>
+  <div class="abs rv" id="c1v" style="left:215px;top:640px;font:600 54px/1.12 var(--serif);color:var(--ourot);background:var(--fundo);padding:10px 18px;border-radius:14px">26 vezes mais<br><span style="font:400 32px/1.3 var(--sans);color:var(--suave)">que em dez/2020</span></div>
+</div>
+
+<!-- 2 · concentração -->
+<div id="c2" class="cena">
+  <div class="abs k rv" id="c2k" style="left:80px;top:170px">2 · Onde o dinheiro fica</div>
+  <div class="abs h rv" id="c2h" style="left:80px;top:232px;width:920px"></div>
+  <svg id="w2" class="abs" style="left:80px;top:640px" width="560" height="560"></svg>
+  <div class="abs leg rv" id="l2a" style="left:690px;top:1040px;width:320px"></div>
+  <div class="abs leg rv" id="l2b" style="left:690px;top:850px;width:320px"></div>
+  <div class="abs leg rv" id="l2c" style="left:690px;top:660px;width:320px"></div>
+</div>
+
+<!-- 3 · o hábito -->
+<div id="c3" class="cena">
+  <div class="abs k rv" id="c3k" style="left:80px;top:170px">3 · O hábito</div>
+  <div class="abs num rv" id="c3n" style="left:74px;top:222px;font-size:230px"></div>
+  <div class="abs p rv" id="c3p" style="left:470px;top:262px;width:530px;font-size:40px;color:var(--tinta);line-height:1.3"></div>
+  <svg id="m3" class="abs" style="left:60px;top:560px" width="620" height="700"></svg>
+  <div class="abs rv" id="c3d" style="left:730px;top:700px;font:500 66px/1 var(--serif);color:var(--tinta)"></div>
+  <div class="abs rv" id="c3l" style="left:730px;top:800px;width:270px"></div>
+</div>
+
+<!-- 4 · sua vez -->
+<div id="c4" class="cena">
+  <div class="abs k rv" id="c4k" style="left:80px;top:170px">4 · Sua vez</div>
+  <div class="abs h rv" id="c4h" style="left:80px;top:232px;width:920px">Busque <em>qualquer cidade</em> e compare.</div>
+  <div class="abs rv" id="c4f" style="left:80px;top:500px;display:flex;gap:20px"><div id="campo"></div><div id="botao">Surpreenda-me</div></div>
+  <div class="abs rv" id="cartao" style="left:80px;top:690px;width:920px;height:500px">
+    <h3 id="r-nome"></h3>
+    <div style="display:flex;align-items:baseline;gap:22px;margin-top:22px"><div class="num" id="r-num" style="font-size:150px"></div><div style="font:400 34px/1.3 var(--sans);color:var(--suave);width:430px">a cada 100 moradores fizeram Pix</div></div>
+    <div id="r-li" style="margin-top:20px;font:400 32px/1.5 var(--sans);color:var(--tinta)"></div>
+    <svg id="r-mapa" class="abs" style="right:44px;top:44px" width="260" height="260"></svg>
+  </div>
+</div>
+
+<!-- 5 · convite -->
+<div id="c5" class="cena">
+  <div class="abs h rv" id="c5h" style="left:80px;top:200px;width:920px;font-size:100px;line-height:1.04">Veja como o Pix chegou à <em>sua cidade</em></div>
+  <div class="abs p rv" id="c5p" style="left:80px;top:470px">Mapa 3D, gráficos e busca para as 184 cidades.</div>
+  <svg id="m5" class="abs rv" style="left:80px;top:560px" width="920" height="440"></svg>
+  <div class="abs rv" id="c5b" style="left:80px;top:1060px"><span id="pilula">Link na publicação ↑</span></div>
+  <div class="abs rv" id="c5u" style="left:80px;top:1176px;font:600 34px/1 var(--sans);color:var(--tealt)">nicolasdev-web.github.io/Pix_ceara</div>
+</div>
+
+<script src="/site/vendor/d3.min.js"></script>
+<script src="/site/dados/pix-ceara.js"></script>
+<script src="/site/dados/ce-municipios.js"></script>
+<script src="/site/js/dados.js"></script>
+<script>
+const P = window.PIX, $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const eIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+let R = null; // roteiro (tempos compartilhados com a música)
+
+// ---------------------------------------------------------------- mapas
+const geo = P.geo;
+const projEm = (w, h) => d3.geoMercator().fitSize([w, h], geo);
+function desenharMapa(svg, w, h, stroke) {
+  const path = d3.geoPath(projEm(w, h)); const g = d3.select(svg);
+  const nodes = [];
+  geo.features.forEach((f) => { const p = g.append('path').attr('d', path(f)).attr('stroke', stroke || '#EEF3F0').attr('stroke-width', 1.2).attr('stroke-linejoin', 'round').attr('fill', '#DCE9E5'); nodes.push({ id: f.properties.id, el: p.node(), c: path.centroid(f) }); });
+  return nodes;
+}
+const corAdocao = d3.scaleThreshold().domain([10, 25, 40, 50, 60, 70]).range(['#E1EDE9', '#BFE0D8', '#93CEC1', '#62B8A8', '#2F9C8B', '#0E7E72', '#0A5A52']);
+
+const M0 = desenharMapa('#m0', 920, 540), M3 = desenharMapa('#m3', 620, 700), M5 = desenharMapa('#m5', 920, 440);
+const sobral = P.ms.find((m) => P.semAcento(m.nome) === 'sobral');
+const M4 = desenharMapa('#r-mapa', 260, 260);
+M4.forEach((n) => { n.el.setAttribute('fill', n.id === sobral.id ? '#E8A33D' : '#CFE3DD'); });
+// varredura norte→sul no título
+const ys0 = M0.map((n) => n.c[1]), y0min = Math.min(...ys0), y0max = Math.max(...ys0);
+
+// ---------------------------------------------------------------- gráfico de linha (dinheiro)
+const serie = P.serieMeses.map((i) => ({ i, v: P.recTotal(i) }));
+const G = { l: 96, r: 8, t: 20, b: 52, w: 920, h: 640 };
+const gx = d3.scaleLinear([P.ini, P.ref], [G.l, G.w - G.r]);
+const gy = d3.scaleLinear([0, 80e9], [540, 20]);
+(function () {
+  const g = d3.select('#g1');
+  [0, 20, 40, 60, 80].forEach((v) => {
+    g.append('line').attr('x1', G.l).attr('x2', G.w).attr('y1', gy(v * 1e9)).attr('y2', gy(v * 1e9)).attr('stroke', '#C9D9D4').attr('stroke-width', v === 0 ? 2 : 1);
+    g.append('text').attr('x', G.l - 14).attr('y', gy(v * 1e9) + 8).attr('text-anchor', 'end').attr('font-size', 24).attr('fill', '#46636A').text(v ? `R$ ${v} bi` : '0');
+  });
+  for (let y = 2021; y <= 2026; y++) { const i = P.meses.indexOf(`${y}-01`); if (i >= 0) g.append('text').attr('x', gx(i)).attr('y', 540 + 48).attr('text-anchor', 'middle').attr('font-size', 24).attr('fill', '#46636A').text(y); }
+  g.append('clipPath').attr('id', 'rev').append('rect').attr('id', 'revr').attr('x', 0).attr('y', -10).attr('height', 600).attr('width', 0);
+  const area = d3.area().curve(d3.curveMonotoneX).x((d) => gx(d.i)).y0(gy(0)).y1((d) => gy(d.v))(serie);
+  const linha = d3.line().curve(d3.curveMonotoneX).x((d) => gx(d.i)).y((d) => gy(d.v))(serie);
+  g.append('path').attr('d', area).attr('fill', '#0E8A7D').attr('fill-opacity', .17).attr('clip-path', 'url(#rev)');
+  g.append('path').attr('d', linha).attr('fill', 'none').attr('stroke', '#0E8A7D').attr('stroke-width', 6).attr('stroke-linejoin', 'round').attr('clip-path', 'url(#rev)');
+  g.append('circle').attr('id', 'ponta').attr('r', 13).attr('fill', '#E8A33D').attr('stroke', '#14323A').attr('stroke-width', 3);
+})();
+function pontaGrafico(p) { // p 0..1 -> posição da ponta sobre a série
+  const k = p * (serie.length - 1), a = Math.floor(k), b = Math.min(serie.length - 1, a + 1), f = k - a;
+  const v = serie[a].v + (serie[b].v - serie[a].v) * f, i = serie[a].i + (serie[b].i - serie[a].i) * f;
+  return [gx(i), gy(v)];
+}
+
+// ---------------------------------------------------------------- waffle
+const W = P.waffle, cel = 56;
+(function () {
+  const g = d3.select('#w2');
+  for (let k = 0; k < 100; k++) { const r = 9 - Math.floor(k / 10), c = k % 10; g.append('rect').attr('class', 'q').attr('x', c * cel).attr('y', r * cel).attr('width', cel - 8).attr('height', cel - 8).attr('rx', 9).attr('fill', '#DCE9E5').style('transform-box', 'fill-box').style('transform-origin', 'center'); }
+})();
+const wq = [...document.querySelectorAll('#w2 .q')];
+const wcor = (k) => (k < W[0] ? '#E8A33D' : k < W[0] + W[1] ? '#0E8A7D' : '#A9D3CB');
+const popFort = Math.round(100 * P.popGrupo('fortaleza') / P.popTotal);
+$('#c2h').innerHTML = `Fortaleza tem <b style="color:var(--tealt)">${popFort}%</b> dos moradores e recebe <b style="color:var(--ourot)">${W[0]}%</b> do Pix.`;
+$('#l2a').innerHTML = `<b style="color:var(--ourot)">${W[0]}%</b><span>Fortaleza</span>`;
+$('#l2b').innerHTML = `<b style="color:var(--tealt)">${W[1]}%</b><span>Região metropolitana</span>`;
+$('#l2c').innerHTML = `<b style="color:#5E9E92">${W[2]}%</b><span>Interior</span>`;
+
+// ---------------------------------------------------------------- legenda do mapa de hábito
+$('#c3l').innerHTML = `<div style="font:500 24px/1.3 var(--sans);color:var(--suave);margin-bottom:10px">Pessoas com Pix<br>a cada 100 moradores</div><div style="display:flex">${['#E1EDE9','#BFE0D8','#93CEC1','#62B8A8','#2F9C8B','#0E7E72','#0A5A52'].map((c) => `<i style="flex:1;height:18px;background:${c}"></i>`).join('')}</div><div style="display:flex;justify-content:space-between;font:500 22px/1 var(--sans);color:var(--suave);margin-top:8px"><span>0</span><span>40</span><span>70+</span></div>`;
+$('#c3p').innerHTML = `de ${P.ms.length} cidades têm mais da metade dos moradores usando Pix todo mês`;
+const c1txt = (x) => `R$ ${P.fmtDec(x / 1e9, 1)} bi`;
+const NOME = 'Sobral', rSobral = P.adocao(sobral, P.ref), rank = P.rankAdocao.get(sobral.id), a0 = P.adocao(sobral, P.ini);
+$('#r-nome').textContent = sobral.nome;
+$('#r-li').innerHTML = `${rank}ª posição entre as ${P.ms.length} cidades<br>Em ${P.rotuloMesCurto(P.ini)}, eram ${P.fmtInt(a0)} a cada 100`;
+
+// ---------------------------------------------------------------- utilitários de cena
+function cena(el, t, a, b, ent = .55, sai = .5, primeira = false, ultima = false) {
+  const lo = primeira ? 1 : eOut((t - a) / ent), hi = ultima ? 1 : 1 - eIO((t - (b - sai - .04)) / sai);
+  const o = clamp(Math.min(lo, hi)); el.style.opacity = o; el.style.visibility = o <= 0 ? 'hidden' : 'visible'; return o;
+}
+function rv(el, tl, d, dist = 34, dur = .8) { const k = eOut((tl - d) / dur); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dist}px)`; }
+
+// ---------------------------------------------------------------- linha do tempo
+window.setT = function (t) {
+  const S = R.secoes, D = R.duracao;
+  const ini = [S.c0, S.c1, S.c2, S.c3, S.c4, S.c5], fim = [S.c1, S.c2, S.c3, S.c4, S.c5, D];
+  $('#barra').style.transform = `scaleX(${clamp(t / D)})`;
+  ['c0', 'c1', 'c2', 'c3', 'c4', 'c5'].forEach((id, n) => cena($('#' + id), t, ini[n], fim[n], .5, .3, n === 0, n === 5));
+  let tl;
+  // ---- 0
+  tl = t - ini[0];
+  rv($('#c0k'), tl, .15); rv($('#c0h'), tl, .35, 44, 1); rv($('#c0p'), tl, .95);
+  const prog0 = eIO((tl - .5) / 2.8);
+  M0.forEach((n) => { const yy = (n.c[1] - y0min) / (y0max - y0min); const k = clamp(prog0 * 1.7 - yy * .7); n.el.setAttribute('fill-opacity', k); n.el.setAttribute('fill', '#BFE0D8'); });
+  // ---- 1
+  tl = t - ini[1];
+  rv($('#c1k'), tl, .1); rv($('#c1p'), tl, .25); rv($('#c1n'), tl, .45, 30, .9);
+  const cn = eOut((tl - .6) / 1.8);
+  $('#c1n').textContent = c1txt(P.recTotal(P.ref) * cn);
+  const pg = eIO((tl - 1.2) / 2.6);
+  $('#revr').setAttribute('width', G.l + (G.w - G.l) * pg + 14);
+  const pp = pontaGrafico(pg); const ponta = $('#ponta'); ponta.setAttribute('cx', pp[0]); ponta.setAttribute('cy', pp[1]); ponta.style.opacity = pg > .01 ? 1 : 0;
+  rv($('#c1v'), tl, 3.7);
+  // ---- 2
+  tl = t - ini[2];
+  rv($('#c2k'), tl, .1); rv($('#c2h'), tl, .25, 36, .9);
+  wq.forEach((q, k) => { const kk = eOut((tl - (1.0 + k * .026)) / .35); q.setAttribute('fill', kk > .02 ? wcor(k) : '#DCE9E5'); q.style.transform = `scale(${.6 + .4 * kk})`; });
+  rv($('#l2a'), tl, 2.0, 26); rv($('#l2b'), tl, 3.2, 26); rv($('#l2c'), tl, 3.7, 26);
+  // ---- 3
+  tl = t - ini[3];
+  rv($('#c3k'), tl, .1); rv($('#c3n'), tl, .3, 30); rv($('#c3p'), tl, .55); rv($('#c3d'), tl, .7); rv($('#c3l'), tl, .9);
+  const pm = eIO((tl - .9) / 4.4); const mi = Math.round(P.ini + (P.ref - P.ini) * pm);
+  M3.forEach((n) => { n.el.setAttribute('fill', corAdocao(P.adocao(P.porId.get(n.id), mi))); n.el.setAttribute('fill-opacity', clamp((tl - .2) / .7)); });
+  $('#c3n').textContent = P.acima50(mi);
+  $('#c3d').textContent = P.rotuloMesCurto(mi);
+  // ---- 4
+  tl = t - ini[4];
+  rv($('#c4k'), tl, .1); rv($('#c4h'), tl, .25, 36, .9); rv($('#c4f'), tl, .7, 30);
+  const nd = clamp(Math.floor((tl - R.digitar.inicio) / R.digitar.passo + 1), 0, NOME.length);
+  const tem = (tl - R.digitar.inicio) >= 0;
+  const piscar = Math.floor(t * 2.4) % 2 === 0 || (tl - R.digitar.inicio) < 1.5;
+  $('#campo').innerHTML = (tem ? NOME.slice(0, nd) : '<span class="ph">Ex.: Sobral</span>') + (tl < R.digitar.resultado + 2.5 && piscar && tem ? '<span class="cur"></span>' : '');
+  const kr = eOut((tl - R.digitar.resultado) / .9);
+  const cart = $('#cartao'); cart.style.opacity = kr; cart.style.transform = `translateY(${(1 - kr) * 50}px)`;
+  $('#r-num').textContent = P.fmtInt(rSobral * eOut((tl - R.digitar.resultado - .2) / 1.1));
+  // ---- 5
+  tl = t - ini[5];
+  rv($('#c5h'), tl, .25, 40, 1); rv($('#c5p'), tl, .8); rv($('#c5b'), tl, 1.4, 30, .7); rv($('#c5u'), tl, 1.8);
+  const mk = clamp((tl - .5) / 1);
+  M5.forEach((n) => { n.el.setAttribute('fill', corAdocao(P.adocao(P.porId.get(n.id), P.ref))); n.el.setAttribute('fill-opacity', mk); });
+  $('#m5').style.opacity = mk;
+  const pil = $('#pilula'); const sc = 1 + .025 * Math.sin(Math.max(0, tl - 2.2) * 5); pil.style.transform = `scale(${sc})`;
+};
+fetch('/scripts/video/roteiro.json').then((r) => r.json()).then((j) => { R = j; document.fonts.ready.then(() => { window.pronto = true; setT(0); }); });
+</script>
+</body>
+</html>

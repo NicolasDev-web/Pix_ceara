@@ -1,0 +1,89 @@
+{
+ "bpm": 104,
+ "compasso": 2.3077,
+ "duracao": 34.6154,
+ "secoes": {
+  "c0": 0.0,
+  "c1": 4.6154,
+  "c2": 9.2308,
+  "c3": 16.1538,
+  "c4": 23.0769,
+  "c5": 30.0
+ },
+ "digitar": {
+  "inicio": 1.2,
+  "passo": 0.2,
+  "resultado": 3.0
+ },
+ "sfx": [
+  {
+   "t": 4.565,
+   "tipo": "whoosh"
+  },
+  {
+   "t": 9.181,
+   "tipo": "whoosh"
+  },
+  {
+   "t": 16.104,
+   "tipo": "whoosh"
+  },
+  {
+   "t": 23.027,
+   "tipo": "whoosh"
+  },
+  {
+   "t": 29.95,
+   "tipo": "whoosh"
+  },
+  {
+   "t": 17.054,
+   "tipo": "riser",
+   "dur": 4.2
+  },
+  {
+   "t": 24.277,
+   "tipo": "tique"
+  },
+  {
+   "t": 24.477,
+   "tipo": "tique"
+  },
+  {
+   "t": 24.677,
+   "tipo": "tique"
+  },
+  {
+   "t": 24.877,
+   "tipo": "tique"
+  },
+  {
+   "t": 25.077,
+   "tipo": "tique"
+  },
+  {
+   "t": 25.277,
+   "tipo": "tique"
+  },
+  {
+   "t": 26.077,
+   "tipo": "ding"
+  },
+  {
+   "t": 10.231,
+   "tipo": "tique"
+  },
+  {
+   "t": 11.231,
+   "tipo": "tique"
+  },
+  {
+   "t": 12.431,
+   "tipo": "tique"
+  },
+  {
+   "t": 31.4,
+   "tipo": "pop"
+  }
+ ]
+}
