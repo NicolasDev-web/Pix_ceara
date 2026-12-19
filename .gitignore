@@ -9,3 +9,5 @@ scripts/video/*.wav
 # material local de referência e snapshots antigos (fora do repositório)
 carrosel/
 *.zip
+# slides do carrossel em PNG (~6 MB cada): o PDF e a prévia já estão no repositório
+social/carrossel/0*.png
