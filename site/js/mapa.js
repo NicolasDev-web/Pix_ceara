@@ -1,18 +1,25 @@
-/* Mapa do Ceará em 3D (Three.js). Cada município é um polígono no chão e,
+/* Mapa do estado em 3D (Three.js). Cada município é um polígono no chão e,
    quando a cena pede, uma coluna cuja altura é um número.
    Se o aparelho não tiver WebGL, cai para um mapa plano em SVG (mesma interface). */
 (function () {
   const { geo } = window.PIX;
   const reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Projeção: o estado cabe numa caixa de 100 x 122 "unidades de mapa".
+  // Projeção: o estado cabe numa caixa de 100 x 122 "unidades de mapa" (o Ceará a preenche;
+  // estados mais largos ocupam a largura toda e ficam mais baixos).
   const projecao = d3.geoMercator().fitExtent([[-50, -61], [50, 61]], geo);
   const caminho = d3.geoPath(projecao);
+  const [[bx0, by0], [bx1, by1]] = caminho.bounds(geo);
   const centro = new Map(); // id -> [x, z] no mundo 3D
+  let areaTotal = 0;
   geo.features.forEach((f) => {
     const [x, y] = caminho.centroid(f);
     centro.set(f.properties.id, [x, y]);
+    areaTotal += caminho.area(f);
   });
+  // Largura das colunas proporcional ao tamanho médio de um município no mapa
+  // (referência: Ceará, 38 unidades² por município = escala 1).
+  const escalaColuna = Math.min(2, Math.max(0.4, Math.sqrt(areaTotal / Math.max(geo.features.length, 1) / 38)));
 
   const dist2 = (a, b) => (a.r - b.r) ** 2 + (a.g - b.g) ** 2 + (a.b - b.b) ** 2;
   const COR_FUNDO = '#EEF3F0';
@@ -42,11 +49,11 @@
     sol.position.set(-60, 120, 80);
     cena.add(sol);
 
-    const chaoMeshes = [];
-    const colMeshes = [];
+    // Tudo numa geometria só (chão) e numa malha instanciada (colunas): são 3 chamadas de desenho
+    // por quadro em qualquer estado, mesmo em Minas Gerais, com 853 municípios.
     const porId = new Map();
-
-    // polígonos
+    const ids = [];
+    const pos = [];
     const linhas = [];
     geo.features.forEach((f) => {
       const id = f.properties.id;
@@ -64,32 +71,51 @@
         });
         return forma;
       });
-      const g = new THREE.ShapeGeometry(formas);
+      const g = new THREE.ShapeGeometry(formas).toNonIndexed();
       g.rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: COR_CHAO }));
-      m.userData.id = id;
-      cena.add(m);
-      chaoMeshes.push(m);
-
-      // coluna (começa com altura zero)
-      const cg = new THREE.BoxGeometry(1, 1, 1);
-      cg.translate(0, 0.5, 0);
-      const c = new THREE.Mesh(cg, new THREE.MeshLambertMaterial({ color: 0x0e8a7d }));
-      const [cx, cz] = centro.get(id);
-      c.position.set(cx, 0.05, cz);
-      c.scale.set(1.5, 0.001, 1.5);
-      c.visible = false;
-      c.userData.id = id;
-      cena.add(c);
-      colMeshes.push(c);
-
+      const v0 = pos.length / 3;
+      const arr = g.getAttribute('position').array;
+      for (let i = 0; i < arr.length; i++) pos.push(arr[i]);
+      g.dispose();
       porId.set(id, {
-        chao: m, col: c,
-        corAlvo: new THREE.Color(COR_CHAO),
-        corColAlvo: new THREE.Color(0x0e8a7d),
-        hAlvo: 0, h: 0, larg: 1.5,
+        k: ids.length, v0, v1: pos.length / 3,
+        cor: new THREE.Color(COR_CHAO), corAlvo: new THREE.Color(COR_CHAO),
+        corCol: new THREE.Color(0x0e8a7d), corColAlvo: new THREE.Color(0x0e8a7d),
+        hAlvo: 0, h: 0, larg: 1.5 * escalaColuna, moveu: true,
       });
+      ids.push(id);
     });
+
+    // chão: cor por vértice; cada município ocupa uma faixa de vértices
+    const gChao = new THREE.BufferGeometry();
+    gChao.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    const cores = new Float32Array(pos.length);
+    gChao.setAttribute('color', new THREE.BufferAttribute(cores, 3));
+    const chao = new THREE.Mesh(gChao, new THREE.MeshBasicMaterial({ vertexColors: true }));
+    cena.add(chao);
+    const idDaFace = new Int32Array(pos.length / 9);
+    function pintarChao(d) {
+      for (let v = d.v0; v < d.v1; v++) { cores[3 * v] = d.cor.r; cores[3 * v + 1] = d.cor.g; cores[3 * v + 2] = d.cor.b; }
+    }
+    porId.forEach((d) => { pintarChao(d); idDaFace.fill(d.k, d.v0 / 3, d.v1 / 3); });
+
+    // colunas: uma instância por município (escala zero quando não aparece)
+    const cg = new THREE.BoxGeometry(1, 1, 1);
+    cg.translate(0, 0.5, 0);
+    const colunas = new THREE.InstancedMesh(cg, new THREE.MeshLambertMaterial({ color: 0xffffff }), Math.max(ids.length, 1));
+    colunas.frustumCulled = false; // o r149 calcula o volume só da caixa na origem, não das instâncias
+    const mtx = new THREE.Matrix4(), rot = new THREE.Quaternion(), vPos = new THREE.Vector3(), vEsc = new THREE.Vector3();
+    function posicionarColuna(d) {
+      const [cx, cz] = centro.get(ids[d.k]);
+      const vis = d.h > 0.02 || d.hAlvo > 0.02;
+      vPos.set(cx, 0.05, cz);
+      if (vis) vEsc.set(d.larg, Math.max(d.h, 0.001), d.larg); else vEsc.set(0, 0, 0);
+      colunas.setMatrixAt(d.k, mtx.compose(vPos, rot, vEsc));
+      d.moveu = false;
+    }
+    porId.forEach((d) => { posicionarColuna(d); colunas.setColorAt(d.k, d.corCol); });
+    cena.add(colunas);
+
     const gl = new THREE.BufferGeometry();
     gl.setAttribute('position', new THREE.Float32BufferAttribute(linhas, 3));
     cena.add(new THREE.LineSegments(gl, new THREE.LineBasicMaterial({ color: COR_FUNDO, transparent: true, opacity: 0.9 })));
@@ -111,6 +137,8 @@
       camera.aspect = largura / altura;
       camera.updateProjectionMatrix();
       const tg = Math.tan((camera.fov * Math.PI) / 360);
+      // a câmera enquadra a caixa inteira (e não o estado), para todo estado ter a mesma folga
+      // que o Ceará nas vistas inclinadas
       distBase = Math.max((61 * 1.04) / tg, (50 * 1.04) / (tg * camera.aspect));
       sujo = true;
     }
@@ -118,7 +146,7 @@
     medir();
 
     function definirCamera(c) {
-      const mira = c.foco ? centro.get(c.foco) : [0, 0];
+      const mira = (c.foco && centro.get(c.foco)) || [0, 0];
       alvoCam = { x: mira[0] + (c.dx || 0), y: c.y || 0, z: mira[1] + (c.dz || 0), zoom: c.zoom || 1, polar: c.polar, azim: c.azim || 0 };
       if (reduzMovimento) { Object.assign(cam, { x: alvoCam.x, y: alvoCam.y, z: alvoCam.z, polar: alvoCam.polar, azim: alvoCam.azim, dist: distBase / alvoCam.zoom }); }
       sujo = true;
@@ -129,8 +157,8 @@
         d.corAlvo.set(cenaDef.chao.get(id) || COR_CHAO);
         const col = cenaDef.cols && cenaDef.cols.get(id);
         d.hAlvo = col ? col.h : 0;
-        if (col) { d.corColAlvo.set(col.cor); d.larg = col.larg || 1.5; }
-        if (reduzMovimento) { d.chao.material.color.copy(d.corAlvo); d.h = d.hAlvo; }
+        if (col) { d.corColAlvo.set(col.cor); d.larg = (col.larg || 1.5) * escalaColuna; }
+        d.moveu = true;
       });
       deriva = !!cenaDef.deriva && !reduzMovimento;
       definirCamera(cenaDef.cam);
@@ -146,7 +174,7 @@
     function definirRotulos(lista) {
       rotulosEl.classList.remove('on');
       rotulosEl.innerHTML = '';
-      rotulos = (lista || []).map((r) => {
+      rotulos = (lista || []).filter((r) => porId.has(r.id)).map((r) => {
         const el = document.createElement('span');
         el.className = 'rotulo-mapa';
         el.textContent = r.texto;
@@ -188,26 +216,31 @@
       const kc = reduzMovimento ? 1 : 1 - Math.exp(-dt * 2.2);
       let mexeu = deriva;
 
+      let pintou = false, coloriu = false, subiu = false;
       porId.forEach((d) => {
-        if (!d.chao.material.color.equals(d.corAlvo)) {
-          d.chao.material.color.lerp(d.corAlvo, k);
-          if (dist2(d.chao.material.color, d.corAlvo) < 1e-6) d.chao.material.color.copy(d.corAlvo);
-          mexeu = true;
+        if (!d.cor.equals(d.corAlvo)) {
+          d.cor.lerp(d.corAlvo, k);
+          if (dist2(d.cor, d.corAlvo) < 1e-6) d.cor.copy(d.corAlvo);
+          pintarChao(d);
+          pintou = true;
         }
-        if (!d.col.material.color.equals(d.corColAlvo)) {
-          d.col.material.color.lerp(d.corColAlvo, k);
-          if (dist2(d.col.material.color, d.corColAlvo) < 1e-6) d.col.material.color.copy(d.corColAlvo);
-          mexeu = true;
+        if (!d.corCol.equals(d.corColAlvo)) {
+          d.corCol.lerp(d.corColAlvo, k);
+          if (dist2(d.corCol, d.corColAlvo) < 1e-6) d.corCol.copy(d.corColAlvo);
+          colunas.setColorAt(d.k, d.corCol);
+          coloriu = true;
         }
         if (Math.abs(d.h - d.hAlvo) > 0.002) {
           d.h += (d.hAlvo - d.h) * k;
           if (Math.abs(d.h - d.hAlvo) <= 0.002) d.h = d.hAlvo;
-          mexeu = true;
+          d.moveu = true;
         }
-        const vis = d.h > 0.02 || d.hAlvo > 0.02;
-        d.col.visible = vis;
-        if (vis) d.col.scale.set(d.larg, Math.max(d.h, 0.001), d.larg);
+        if (d.moveu) { posicionarColuna(d); subiu = true; }
       });
+      if (pintou) gChao.attributes.color.needsUpdate = true;
+      if (coloriu) colunas.instanceColor.needsUpdate = true;
+      if (subiu) colunas.instanceMatrix.needsUpdate = true;
+      mexeu = mexeu || pintou || coloriu || subiu;
 
       const distAlvo = distBase / alvoCam.zoom;
       const dif = Math.abs(cam.x - alvoCam.x) + Math.abs(cam.y - alvoCam.y) + Math.abs(cam.z - alvoCam.z) + Math.abs(cam.dist - distAlvo) + Math.abs(cam.polar - alvoCam.polar) + Math.abs(cam.azim - alvoCam.azim);
@@ -241,12 +274,20 @@
       const r = renderer.domElement.getBoundingClientRect();
       ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
       raio.setFromCamera(ndc, camera);
-      const alvos = colMeshes.filter((c) => c.visible).concat(chaoMeshes);
-      const hit = raio.intersectObjects(alvos, false)[0];
-      return hit ? hit.object.userData.id : null;
+      for (const hit of raio.intersectObjects([colunas, chao], false)) {
+        if (hit.object === chao) return ids[idDaFace[hit.faceIndex]];
+        const id = ids[hit.instanceId];
+        if (id && porId.get(id).h > 0.02) return id;
+      }
+      return null;
     }
     renderer.domElement.style.pointerEvents = 'auto';
-    renderer.domElement.addEventListener('pointermove', (ev) => { if (ev.pointerType === 'mouse') aoPassar(achar(ev), ev); });
+    let evPendente = null;
+    renderer.domElement.addEventListener('pointermove', (ev) => {
+      if (ev.pointerType !== 'mouse') return;
+      if (!evPendente) requestAnimationFrame(() => { const e = evPendente; evPendente = null; aoPassar(achar(e), e); });
+      evPendente = ev;
+    });
     renderer.domElement.addEventListener('pointerleave', () => aoPassar(null));
     renderer.domElement.addEventListener('click', (ev) => { const id = achar(ev); if (ev.pointerType !== 'mouse') aoPassar(id, ev); aoClicar && aoClicar(id); });
 
@@ -259,7 +300,7 @@
 
   // -------------------------------------------------------------- plano B (SVG)
   function criarSVG(container, { aoPassar, aoClicar }) {
-    const svg = d3.select(container).append('svg').attr('viewBox', '-52 -63 104 126').attr('aria-hidden', 'true')
+    const svg = d3.select(container).append('svg').attr('viewBox', `${bx0 - 2} ${by0 - 2} ${bx1 - bx0 + 4} ${by1 - by0 + 4}`).attr('aria-hidden', 'true')
       .style('width', '100%').style('height', '100%');
     const caminhos = new Map();
     svg.append('g').selectAll('path').data(geo.features).join('path')
@@ -270,10 +311,10 @@
     const bolhas = svg.append('g').style('pointer-events', 'none');
     function definirCena(def) {
       caminhos.forEach((el, id) => { el.style.fill = def.chao.get(id) || COR_CHAO; });
-      const dados = def.cols ? [...def.cols].map(([id, c]) => ({ id, ...c })).filter((c) => c.h > 0.05) : [];
+      const dados = def.cols ? [...def.cols].map(([id, c]) => ({ id, ...c })).filter((c) => c.h > 0.05 && centro.has(c.id)) : [];
       bolhas.selectAll('circle').data(dados, (d) => d.id).join('circle')
         .attr('cx', (d) => centro.get(d.id)[0]).attr('cy', (d) => centro.get(d.id)[1])
-        .attr('r', (d) => Math.max(0.5, Math.sqrt(d.h) * 0.9)).attr('fill', (d) => d.cor).attr('fill-opacity', 0.75);
+        .attr('r', (d) => Math.max(0.5, Math.sqrt(d.h) * 0.9 * Math.min(escalaColuna, 1))).attr('fill', (d) => d.cor).attr('fill-opacity', 0.75);
     }
     return { tipo: 'svg', definirCena, pausar() {} };
   }
@@ -281,5 +322,8 @@
   window.MAPA = {
     criar(container, cb) { return criar3D(container, cb) || criarSVG(container, cb); },
     centro,
+    escalaColuna,
+    // largura ÷ altura do estado no mapa (Ceará 0,82; Santa Catarina 1,43)
+    proporcao: (bx1 - bx0) / Math.max(by1 - by0, 1),
   };
 })();

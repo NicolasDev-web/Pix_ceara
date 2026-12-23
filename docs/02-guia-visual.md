@@ -27,6 +27,8 @@ Tons auxiliares: `#A9D3CB` (verde claro, interior), `#DCE9E5` (chão do mapa) e 
 
 Usado só onde a altura significa um número: a abertura, a concentração em Fortaleza, o valor por morador e o crescimento de empresas. Mapas de adoção e busca são planos (vistos de cima). Se o aparelho não tiver WebGL, o mapa vira um SVG plano com círculos no lugar das colunas.
 
+Na página do Brasil, as colunas são estados, e o mapa de adoção das 5.570 cidades é um canvas 2D (não 3D), com as divisas dos estados por cima na cor do fundo. O gráfico das fatias por região usa linhas de uma cor só, com destaque em dourado escuro (`#9A5E10`) e o nome escrito na ponta de cada linha, porque a rampa de verdes não separa cinco categorias.
+
 ## Movimento
 
 - O texto aparece ao entrar na tela; o gráfico fica fixo.

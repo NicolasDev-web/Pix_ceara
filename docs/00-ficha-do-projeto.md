@@ -22,3 +22,14 @@ Aprovada em 14/12/2026, ao fim das etapas de conversa (projeto, cores, estética
 - **Foi acrescentado um "detalhe curioso" (Eusébio)** entre as Partes 1 e 2, porque os dados mostraram um caso em que o valor de Pix não representa o consumo local. Ele ilustra o cuidado "a cidade é a do cadastro".
 - **A Parte 4 mostra o crescimento em %** (e não empresas novas em número), porque o número absoluto repetiria a concentração da Parte 1. O contraste é o que torna a parte interessante.
 - **Meses parciais ficaram de fora:** nov/2020 (o Pix nasceu no dia 16) e dez/2026 (em andamento).
+
+## Expansão para o Brasil (22/12/2026)
+
+Decidido com o autor: **fazer em fases, com piloto**; **o mesmo roteiro em todos os estados, com títulos que se adaptam aos dados**; e **a cidade como cartão dentro da página do estado** (sem uma página por cidade).
+
+- **Três níveis:** Brasil (`/`), estado (`/<uf>/`) e cidade (`/<uf>/#c=<código IBGE>`). O Ceará virou a primeira instância do modelo; os textos dele saem iguais aos de antes.
+- **Piloto:** CE (regressão), SP (645 cidades, desempenho), AM (hábito baixo, capital com 85%), DF (um município só), SC (capital que não é a maior) e RR (cadastros acima de 100 a cada 100). Os ajustes feitos no piloto viraram regras (`docs/01-narrativa.md`).
+- **Desempenho:** o mapa 3D desenha o chão numa geometria só e as colunas numa malha instanciada, e os estados com 300 municípios ou mais usam a malha mínima do IBGE. Minas Gerais foi de 20 para 41 quadros por segundo no teste (renderização por software).
+- **Enquadramento:** todo estado cabe na mesma caixa do Ceará (100 × 122). Nas vistas inclinadas, estados mais largos que altos ganham um pouco menos de zoom, para a perspectiva não cortar a borda.
+- **Endereços:** a página do Brasil ocupa a raiz; links antigos do Ceará (`/#c=<código>`) são redirecionados para `/ce/#c=<código>`.
+- **Fora desta etapa:** vídeo e carrossel continuam só do Ceará; imagens de compartilhamento por estado ainda não existem (só o Ceará tem `og:image`).

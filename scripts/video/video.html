@@ -98,8 +98,9 @@
 </div>
 
 <script src="/site/vendor/d3.min.js"></script>
-<script src="/site/dados/pix-ceara.js"></script>
-<script src="/site/dados/ce-municipios.js"></script>
+<script src="/site/dados/uf/ce.js"></script>
+<script src="/site/dados/geo/ce.js"></script>
+<script src="/site/js/util.js"></script>
 <script src="/site/js/dados.js"></script>
 <script>
 const P = window.PIX, $ = (s) => document.querySelector(s);
@@ -159,7 +160,7 @@ const W = P.waffle, cel = 56;
 })();
 const wq = [...document.querySelectorAll('#w2 .q')];
 const wcor = (k) => (k < W[0] ? '#E8A33D' : k < W[0] + W[1] ? '#0E8A7D' : '#A9D3CB');
-const popFort = Math.round(100 * P.popGrupo('fortaleza') / P.popTotal);
+const popFort = Math.round(100 * P.popGrupo('capital') / P.popTotal);
 $('#c2h').innerHTML = `Fortaleza tem <b style="color:var(--tealt)">${popFort}%</b> dos moradores e recebe <b style="color:var(--ourot)">${W[0]}%</b> do Pix.`;
 $('#l2a').innerHTML = `<b style="color:var(--ourot)">${W[0]}%</b><span>Fortaleza</span>`;
 $('#l2b').innerHTML = `<b style="color:var(--tealt)">${W[1]}%</b><span>Região metropolitana</span>`;

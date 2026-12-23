@@ -90,8 +90,8 @@ h2 b { font-weight: 700; color: var(--teal-texto); font-variant-numeric: lining-
 .leg-rampa i { height: .7rem; background: var(--c); }
 .leg-rampa em { font: normal 500 .72rem var(--sans); color: var(--tinta-suave); margin-top: .2rem; }
 .legenda-cap { left: 0; bottom: 0; background: var(--fundo); padding: .35rem .6rem .35rem 0; border-radius: 6px; font: 500 .84rem/1.4 var(--sans); color: var(--tinta-suave); max-width: 22rem; }
-.contador { left: 0; top: 0; max-width: 17rem; }
-.contador-num { font: 650 clamp(3.2rem, 7vw, 5.4rem)/.95 var(--serif); color: var(--teal-texto); font-variant-numeric: lining-nums tabular-nums; }
+.contador { left: 0; top: 0; max-width: 19rem; }
+.contador-num { white-space: nowrap; font: 650 clamp(3.2rem, 7vw, 5.4rem)/.95 var(--serif); color: var(--teal-texto); font-variant-numeric: lining-nums tabular-nums; }
 .contador-num small { font: 500 1rem var(--sans); color: var(--tinta-suave); margin-left: .5rem; }
 .contador-txt { font-size: .92rem; line-height: 1.4; color: var(--tinta); margin-top: .4rem; }
 .tip { position: absolute; left: 0; top: 0; z-index: 10; pointer-events: none; background: var(--tinta); color: #EEF3F0; font-size: .84rem; line-height: 1.4; padding: .5rem .7rem; border-radius: 8px; opacity: 0; transition: opacity .15s; max-width: 16rem; box-shadow: 0 6px 20px rgba(20, 50, 58, .25); }
@@ -136,6 +136,12 @@ th button:hover, th button:focus-visible { text-decoration: underline; }
 th[aria-sort="ascending"] button::after { content: ' ▲'; font-size: .7em; }
 th[aria-sort="descending"] button::after { content: ' ▼'; font-size: .7em; }
 .creditos { font-size: .85rem; color: #B9CFC9; max-width: 44rem; margin-top: 2rem; }
+.estados { margin-top: 2.5rem; border-top: 1px solid #ffffff33; padding-top: 1.5rem; }
+.estados h2 { font-size: 1.35rem; margin-bottom: .6rem; }
+.estados-br { margin: 0 0 .8rem; font-weight: 600; }
+.estados ul { list-style: none; margin: 0; padding: 0; columns: 3 11rem; column-gap: 1.5rem; font-size: .92rem; line-height: 1.9; }
+.estados a[aria-current] { color: #fff; font-weight: 700; text-decoration: none; }
+.resultado .nota { font-size: .85rem; line-height: 1.45; color: var(--ouro-texto); margin: 0 0 .6rem; }
 
 /* ---------------------------------------------------------------- celular e telas estreitas */
 @media (max-width: 899px) {
@@ -154,6 +160,7 @@ th[aria-sort="descending"] button::after { content: ' ▼'; font-size: .7em; }
   .lede { font-size: 1.05rem; }
   .dica { margin-top: .8rem !important; }
   .stats { margin-top: .8rem; } .stats dt { font-size: 1.25rem; } .stats dd { font-size: .74rem; }
+  .stats.compacto dt { font-size: 1.02rem; }
   #waffle { width: 104px; } .waffle-fig { margin-top: .5rem; gap: .8rem; } .waffle-fig figcaption { font-size: .8rem; line-height: 1.6; }
   .card-busca { max-height: 74svh; overflow-y: auto; opacity: 1; }
   .step-fim { align-items: flex-end; }
@@ -167,3 +174,38 @@ th[aria-sort="descending"] button::after { content: ' ▼'; font-size: .7em; }
 .rotulos-mapa { position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .5s ease; }
 .rotulos-mapa.on { opacity: 1; }
 .rotulo-mapa { position: absolute; left: 0; top: 0; white-space: nowrap; font: 600 .78rem/1 var(--sans); color: var(--tinta); background: rgba(238, 243, 240, .92); border: 1px solid #14323a33; border-radius: 999px; padding: .28rem .55rem; will-change: transform; }
+
+/* ---------------------------------------------------------------- página do Brasil */
+#mapa-cidades { opacity: 0; pointer-events: none; }
+.pagina-brasil [data-cena^="hab"] #mapa { opacity: 0; }
+.pagina-brasil [data-cena^="hab"] #mapa-cidades { opacity: 1; pointer-events: auto; }
+.carregando { position: absolute; left: 0; right: 0; top: 45%; text-align: center; margin: 0; font-size: .9rem; color: var(--tinta-suave); }
+.cidades-prontas .carregando { display: none; }
+
+/* de cada R$ 100, quanto fica em cada região */
+.barras { margin: 1.2rem 0 0; }
+.barras figcaption { font-size: .85rem; font-weight: 600; margin-bottom: .55rem; }
+.barras ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.barras li { display: grid; grid-template-columns: 6.8rem 1fr 3.3rem; align-items: center; column-gap: .6rem; font-size: .9rem; line-height: 1.2; }
+.barras .b-barra { height: .8rem; background: #14323a12; border-radius: 0 4px 4px 0; overflow: hidden; }
+.barras .b-barra i { display: block; height: 100%; background: var(--teal); border-radius: 0 4px 4px 0; transform-origin: left; transform: scaleX(0); transition: transform .8s ease; }
+.barras.visivel .b-barra i { transform: none; }
+.barras li.dest .b-barra i { background: var(--ouro); box-shadow: inset 0 0 0 1px #9A5E10; }
+.barras li.dest .b-nome { font-weight: 700; }
+.barras .b-valor { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.barras small { grid-column: 2 / 4; font-size: .74rem; color: var(--tinta-suave); }
+@media (prefers-reduced-motion: reduce) { .barras .b-barra i { transform: none; transition: none; } }
+
+/* busca nacional e grade de estados */
+.resultado h3 small { font: 500 .95rem var(--sans); color: var(--tinta-suave); margin-left: .3rem; }
+a.compartilhar { display: inline-block; text-decoration: none; }
+.ufs { margin-top: 1.4rem; }
+.ufs .busca { margin-bottom: .45rem; }
+.ufs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, 1fr); gap: .3rem; }
+.ufs a { display: block; text-align: center; font: 600 .82rem var(--sans); padding: .38rem 0; border: 1.5px solid #14323a40; border-radius: 8px; text-decoration: none; color: var(--tinta); }
+.ufs a:hover, .ufs a:focus-visible { background: var(--tinta); color: #fff; }
+@media (max-width: 899px) {
+  .barras li { grid-template-columns: 5.6rem 1fr 3rem; font-size: .8rem; }
+  .barras small { display: none; }
+  .ufs a { font-size: .74rem; padding: .3rem 0; }
+}

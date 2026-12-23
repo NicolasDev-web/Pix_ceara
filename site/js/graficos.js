@@ -36,6 +36,10 @@
     });
   }
 
+  // R$ 500 bi, R$ 1 tri, R$ 1,5 tri, R$ 200 mi
+  const eixoFmt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+  const rotuloEixo = (t) => (t >= 1e12 ? `R$ ${eixoFmt.format(t / 1e12)} tri` : t >= 1e9 ? `R$ ${eixoFmt.format(t / 1e9)} bi` : `R$ ${eixoFmt.format(t / 1e6)} mi`);
+
   // ---------------------------------------------------------------- crescimento
   function crescimento(svgEl) {
     const i0 = P.ini, i1 = P.ref;
@@ -43,7 +47,7 @@
     const v0 = total[0], v1 = total[total.length - 1];
     const { svg, w, h } = preparar(
       svgEl,
-      `Linha do valor mensal recebido por Pix no Ceará, de ${P.rotuloMesCurto(i0)} a ${P.rotuloMesCurto(i1)}`,
+      `Linha do valor mensal recebido por Pix ${P.nomes.no}, de ${P.rotuloMesCurto(i0)} a ${P.rotuloMesCurto(i1)}`,
       `Sobe de ${P.brl(v0)} para ${P.brl(v1)} por mês, cerca de ${Math.round(v1 / v0)} vezes mais.`
     );
     const m = { t: 70, r: w < 480 ? 20 : 36, b: 40, l: 64 };
@@ -54,7 +58,7 @@
 
     y.ticks(4).forEach((t) => {
       g.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', TINTA).attr('stroke-opacity', t === 0 ? 0.5 : 0.12);
-      if (t > 0) g.append('text').attr('x', m.l - 8).attr('y', y(t) + 4).attr('text-anchor', 'end').attr('fill', TINTA_SUAVE).attr('font-size', 12).text(`R$ ${t / 1e9} bi`);
+      if (t > 0) g.append('text').attr('x', m.l - 8).attr('y', y(t) + 4).attr('text-anchor', 'end').attr('fill', TINTA_SUAVE).attr('font-size', 12).text(rotuloEixo(t));
     });
     eixoX(g, x, h, m);
 
@@ -94,24 +98,26 @@
 
   // ---------------------------------------------------------------- fatias
   function fatias(svgEl) {
+    const chaves = P.grupos;
     const serie = P.serieMeses.map((i) => {
       const t = P.recTotal(i);
-      return { i, fortaleza: P.recGrupo('fortaleza', i) / t, rmf: P.recGrupo('rmf', i) / t, interior: P.recGrupo('interior', i) / t };
+      const d = { i };
+      chaves.forEach((k) => { d[k] = P.recGrupo(k, i) / t; });
+      return d;
     });
     const f0 = serie[0], f1 = serie[serie.length - 1];
     const pct = (v) => Math.round(v * 100);
+    const nomes = { capital: P.uf.cap_legenda, rm: 'Região metropolitana', interior: 'Interior' };
     const { svg, w, h } = preparar(
       svgEl,
-      'Quanto do Pix do Ceará fica em cada região, mês a mês',
-      `Fortaleza foi de ${pct(f0.fortaleza)}% para ${pct(f1.fortaleza)}%; a região metropolitana de ${pct(f0.rmf)}% para ${pct(f1.rmf)}%; o interior de ${pct(f0.interior)}% para ${pct(f1.interior)}%.`
+      `Quanto do Pix ${P.nomes.do} fica em cada região, mês a mês`,
+      chaves.map((k) => `${nomes[k]}: de ${pct(f0[k])}% para ${pct(f1[k])}%`).join('; ') + '.'
     );
     const m = { t: 40, r: 20, b: 40, l: w < 480 ? 40 : 52 };
     const x = d3.scaleLinear([P.ini, P.ref], [m.l, w - m.r]);
     const y = d3.scaleLinear([0, 1], [h - m.b, m.t]);
     const g = svg.append('g');
-    const chaves = ['fortaleza', 'rmf', 'interior'];
-    const cores = { fortaleza: OURO, rmf: TEAL, interior: TEAL_CLARO };
-    const nomes = { fortaleza: 'Fortaleza', rmf: 'Região metropolitana', interior: 'Interior' };
+    const cores = { capital: OURO, rm: TEAL, interior: TEAL_CLARO };
     const empilhado = d3.stack().keys(chaves)(serie);
 
     const clipId = 'clip-fatias';
@@ -128,7 +134,7 @@
 
     // rótulos diretos, dentro de cada faixa, no lado direito (e valores iniciais no esquerdo)
     const rot = g.append('g').attr('opacity', reduz ? 1 : 0).attr('class', 'rotulos');
-    const corTexto = { fortaleza: TINTA, rmf: '#FFFFFF', interior: TINTA };
+    const corTexto = { capital: TINTA, rm: '#FFFFFF', interior: TINTA };
     chaves.forEach((k, idx) => {
       const c = empilhado[idx];
       const ultimo = c[c.length - 1];
@@ -149,5 +155,62 @@
     };
   }
 
-  window.GRAFICOS = { crescimento, fatias };
+  // ---------------------------------------------------------------- linhas (fatia de cada região, em %)
+  // Uma linha por série, todas em verde e a de destaque em dourado escuro. O nome de cada série fica
+  // escrito na ponta da linha, então a cor nunca é a única pista.
+  function linhas(svgEl, { titulo, descricao, series }) {
+    const { svg, w, h } = preparar(svgEl, titulo, descricao);
+    const estreito = w < 480;
+    const m = { t: 40, r: estreito ? 124 : 150, b: 40, l: estreito ? 36 : 52 };
+    const fonte = estreito ? 11.5 : 12.5;
+    const x = d3.scaleLinear([P.ini, P.ref], [m.l, w - m.r]);
+    const topo = Math.min(100, Math.ceil((d3.max(series, (s) => d3.max(s.valores)) * 1.1) / 10) * 10);
+    const y = d3.scaleLinear([0, topo], [h - m.b, m.t]);
+    const g = svg.append('g');
+    y.ticks(5).forEach((t) => {
+      g.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', TINTA).attr('stroke-opacity', t === 0 ? 0.5 : 0.12);
+      g.append('text').attr('x', m.l - 8).attr('y', y(t) + 4).attr('text-anchor', 'end').attr('fill', TINTA_SUAVE).attr('font-size', 12).text(`${t}%`);
+    });
+    eixoX(g, x, h, m);
+
+    const clipId = 'clip-linhas';
+    const clip = svg.append('defs').append('clipPath').attr('id', clipId).append('rect').attr('x', 0).attr('y', 0).attr('height', h).attr('width', reduz ? w : 0);
+    const gl = g.append('g').attr('clip-path', `url(#${clipId})`);
+    const gerar = d3.line().curve(d3.curveMonotoneX).x((v, k) => x(P.serieMeses[k])).y((v) => y(v));
+    // a de destaque por último, para ficar por cima
+    [...series].sort((a, b) => a.destaque - b.destaque).forEach((s) => {
+      gl.append('path').attr('d', gerar(s.valores)).attr('fill', 'none')
+        .attr('stroke', s.destaque ? OURO_ESCURO : TEAL).attr('stroke-width', s.destaque ? 3 : 2).attr('stroke-linejoin', 'round');
+    });
+
+    // rótulos na ponta: ordenados pela altura e afastados para não se encostarem
+    const rot = g.append('g').attr('opacity', reduz ? 1 : 0);
+    const passo = 17;
+    const pontas = series.map((s) => ({ s, y0: y(s.valores[s.valores.length - 1]) })).sort((a, b) => a.y0 - b.y0);
+    pontas.forEach((p, k) => { p.y = k ? Math.max(p.y0, pontas[k - 1].y + passo) : p.y0; });
+    for (let k = pontas.length - 1; k >= 0; k--) {
+      const limite = k === pontas.length - 1 ? h - m.b : pontas[k + 1].y - passo;
+      pontas[k].y = Math.min(pontas[k].y, limite);
+    }
+    const pct = (v) => `${Math.round(v)}%`;
+    pontas.forEach(({ s, y0, y: yr }) => {
+      const xe = w - m.r;
+      rot.append('circle').attr('cx', xe).attr('cy', y0).attr('r', 3.5).attr('fill', s.destaque ? OURO_ESCURO : TEAL);
+      if (Math.abs(yr - y0) > 3) rot.append('line').attr('x1', xe + 4).attr('x2', xe + 10).attr('y1', y0).attr('y2', yr).attr('stroke', TINTA_SUAVE).attr('stroke-opacity', 0.5);
+      const t = rot.append('text').attr('x', xe + 12).attr('y', yr + 4).attr('fill', TINTA).attr('font-size', fonte);
+      t.append('tspan').attr('font-weight', 700).attr('fill', s.destaque ? OURO_ESCURO : TINTA).text(`${pct(s.valores[s.valores.length - 1])} `);
+      t.append('tspan').attr('font-weight', s.destaque ? 700 : 500).text(s.nome);
+      rot.append('text').attr('x', m.l + 6).attr('y', y(s.valores[0]) - 6).attr('fill', TINTA_SUAVE).attr('font-size', 11.5)
+        .attr('font-weight', s.destaque ? 700 : 500).text(s.destaque ? `${pct(s.valores[0])} em ${P.rotuloMesCurto(P.ini)}` : '');
+    });
+    return {
+      mostrar() {
+        if (reduz) return;
+        clip.interrupt().attr('width', 0).transition().duration(2400).ease(d3.easeCubicInOut).attr('width', w);
+        rot.interrupt().attr('opacity', 0).transition().delay(1900).duration(700).attr('opacity', 1);
+      },
+    };
+  }
+
+  window.GRAFICOS = { crescimento, fatias, linhas };
 })();

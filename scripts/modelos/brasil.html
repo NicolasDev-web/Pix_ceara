@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Links antigos da reportagem do Ceará (/#c=<código IBGE>) abrem a cidade na página do estado.
+  (function () {
+    var m = location.hash.match(/^#c=(\d{7})$/), ufs = {{CODIGOS_UF}};
+    if (m && ufs[m[1].slice(0, 2)]) location.replace(ufs[m[1].slice(0, 2)] + '/#c=' + m[1]);
+  })();
+</script>
+<title>{{TITULO}}</title>
+<meta name="description" content="{{DESCRICAO}}">
+<meta name="theme-color" content="#EEF3F0">
+<meta property="og:title" content="{{TITULO}}">
+<meta property="og:description" content="Onde o dinheiro se concentra e onde o hábito se espalhou. Os 27 estados e as 5.570 cidades, com dados do Banco Central e do IBGE.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{URL}}">
+<link rel="canonical" href="{{URL}}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body class="pagina-brasil">
+<a class="pular" href="#fim">Pular para a busca da sua cidade</a>
+<div class="progresso" aria-hidden="true"><i id="barra"></i></div>
+<div class="marca" aria-hidden="true">Pix no <em>Brasil</em></div>
+
+<main>
+<div class="story" id="story">
+
+  <!-- ============ PALCO (fica fixo; a cena muda com a rolagem) ============ -->
+  <div class="stage" aria-hidden="false">
+    <div class="stage-visual" id="palco">
+      <div class="layer" id="mapa"></div>
+      <div class="layer" id="mapa-cidades"><p class="carregando">Carregando o mapa das cidades…</p></div>
+      <svg class="layer chart" id="chart-cresc"></svg>
+      <svg class="layer chart" id="chart-fatias"></svg>
+
+      <div class="contador" id="contador" aria-hidden="true">
+        <div class="contador-num"><span id="contador-n">0</span><small>de <span data-v="nCidades"></span> cidades</small></div>
+        <div class="contador-txt" id="contador-txt"></div>
+      </div>
+      <div class="legenda" id="legenda" aria-hidden="true"></div>
+      <div class="legenda-cap" id="legenda-cap"></div>
+      <div class="tip" id="tip" role="status"></div>
+    </div>
+  </div>
+
+  <!-- ============ PASSOS (o texto que rola) ============ -->
+  <div class="steps">
+
+    <section class="step step-hero" data-scene="hero" aria-labelledby="t-hero">
+      <div class="card">
+        <p class="kicker">Reportagem de dados · Banco Central + IBGE</p>
+        <h1 id="t-hero">Como o Brasil usa o <em>Pix</em></h1>
+        <p class="lede" data-h="lede"></p>
+        <p class="dica"><span aria-hidden="true">↓</span> Role para ver, ou <a href="#estados">vá direto ao seu estado</a></p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="abertura" aria-labelledby="t-abertura">
+      <div class="card">
+        <p class="kicker">Abertura · a escala</p>
+        <h2 id="t-abertura" data-h="tAbertura"></h2>
+        <p>Cada coluna do mapa é um estado. Quanto mais alta, mais dinheiro entrou por Pix ali naquele mês.</p>
+        <dl class="stats">
+          <div><dt data-v="totalRec"></dt><dd>recebidos no mês</dd></div>
+          <div><dt data-v="pessoas"></dt><dd data-v="pessoasDd"></dd></div>
+          <div><dt data-v="empresas"></dt><dd data-v="empresasDd"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="step" data-scene="concentracao" aria-labelledby="t-conc">
+      <div class="card">
+        <p class="kicker">Parte 1 · Onde o dinheiro fica</p>
+        <h2 id="t-conc" data-h="tConc"></h2>
+        <p data-h="pConc"></p>
+        <figure class="barras" data-h="barras"></figure>
+      </div>
+    </section>
+
+    <section class="step" data-scene="cresc" aria-labelledby="t-cresc">
+      <div class="card">
+        <p class="kicker">Parte 2 · Quanto cresceu</p>
+        <h2 id="t-cresc" data-h="tCresc"></h2>
+        <p>A linha compara <span data-v="mesIni"></span>, o primeiro mês completo do Pix, com <span data-v="mesRef"></span>, o mais recente completo.</p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="fatias" aria-labelledby="t-fatias">
+      <div class="card">
+        <p class="kicker">Parte 2 · Quanto cresceu</p>
+        <h2 id="t-fatias" data-h="tFatias"></h2>
+        <p data-h="pFatias"></p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="hab20" aria-labelledby="t-h20">
+      <div class="card">
+        <p class="kicker">Parte 3 · Onde já é rotina</p>
+        <h2 id="t-h20" data-h="tH20"></h2>
+        <p>Aqui medimos quantas pessoas fizeram ao menos um Pix no mês, a cada 100 moradores. Cada pedacinho do mapa é uma cidade; quanto mais escuro o verde, mais gente usando.</p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="hab25" aria-labelledby="t-h25">
+      <div class="card">
+        <p class="kicker">Parte 3 · Onde já é rotina</p>
+        <h2 id="t-h25" data-h="tH25"></h2>
+        <p data-h="pH25"></p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="hab26" aria-labelledby="t-h26">
+      <div class="card">
+        <p class="kicker">Parte 3 · Onde já é rotina</p>
+        <h2 id="t-h26" data-h="tH26"></h2>
+        <p data-h="pH26"></p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="emp" aria-labelledby="t-emp">
+      <div class="card">
+        <p class="kicker">Parte 4 · O comércio entrou?</p>
+        <h2 id="t-emp" data-h="tEmp"></h2>
+        <p data-h="pEmp"></p>
+      </div>
+    </section>
+
+    <section class="step step-fim" id="fim" data-scene="busca" aria-labelledby="t-fim">
+      <div class="card card-busca">
+        <p class="kicker">Agora é com você</p>
+        <h2 id="t-fim">Procure a sua cidade ou escolha um estado</h2>
+        <label class="busca" for="cidade">Digite o nome de uma cidade</label>
+        <div class="busca-linha">
+          <input id="cidade" type="text" list="lista-cidades" autocomplete="off" placeholder="Ex.: Juazeiro do Norte (CE)" spellcheck="false">
+          <button id="sorteio" type="button" title="Escolher uma cidade ao acaso">Surpreenda-me</button>
+        </div>
+        <datalist id="lista-cidades"></datalist>
+        <div class="resultado" id="resultado" aria-live="polite"></div>
+        <nav class="ufs" id="estados" aria-label="Estados">
+          <p class="busca">Ou abra a reportagem de um estado:</p>
+          <ul>{{GRADE_UFS}}</ul>
+        </nav>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="rodape">
+  <div class="rodape-in">
+    <h2>Como ler estes números</h2>
+    <ol class="cuidados">
+      <li><b>Valor de Pix não é venda nem renda.</b> Inclui transferências entre pessoas, como um pai que ajuda um filho.</li>
+      <li><b>A cidade é a do cadastro no banco</b>, não onde a compra aconteceu. Por isso algumas cidades pequenas parecem enormes, e algumas passam de 100 pessoas fazendo Pix a cada 100 moradores.</li>
+      <li><b>"A cada 100 moradores"</b> divide as pessoas físicas que pagaram Pix no mês pela população de todas as idades, segundo o IBGE (<span data-v="popAno"></span>). Se a mesma pessoa aparecer em mais de um cadastro, ela pode ser contada mais de uma vez.</li>
+      <li><b>Parte do Pix não tem cidade.</b> Em <span data-v="mesRef"></span>, <span data-v="semMunicipio"></span> foram recebidos sem município informado. Esse valor fica fora de todas as contas desta página.</li>
+      <li><b>Meses incompletos ficam de fora:</b> novembro de 2020 (o Pix nasceu no dia 16) e <span data-v="mesParcial"></span>, que ainda não terminou.</li>
+      <li>Os dados do Banco Central são revisados de vez em quando. Esta página foi gerada em <span data-v="geradoEm"></span>.</li>
+    </ol>
+
+    <details class="tabela-d">
+      <summary>Ver a tabela com os 27 estados</summary>
+      <div class="tabela-wrap">
+        <table id="tabela">
+          <thead><tr>
+            <th scope="col"><button data-k="nome">Estado</button></th>
+            <th scope="col"><button data-k="pop">Moradores</button></th>
+            <th scope="col"><button data-k="adoc">Pix a cada 100 moradores</button></th>
+            <th scope="col"><button data-k="rec">Valor recebido (R$ bi)</button></th>
+            <th scope="col"><button data-k="pj">Empresas recebendo</button></th>
+            <th scope="col"><button data-k="cresc">Empresas, em 12 meses</button></th>
+            <th scope="col"><button data-k="c50">Cidades acima de 50 a cada 100</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+
+    <nav class="estados" aria-label="Estados">
+      <h2>Reportagem de cada estado</h2>
+      <ul>{{NAV_ESTADOS}}</ul>
+    </nav>
+
+    <p class="creditos">
+      Esta análise começou pelo Ceará: <a href="ce/">veja a reportagem</a> e <a href="video/">o teaser de 24 segundos</a>.<br>
+      Fonte: <a href="https://dadosabertos.bcb.gov.br/dataset/pix">Banco Central do Brasil, Estatísticas do Pix</a> (Transações Pix por Município) e <a href="https://www.ibge.gov.br/">IBGE</a> (população, malha municipal e regiões metropolitanas, pelas APIs de dados do IBGE).
+      Feito com D3 e Three.js, fontes Fraunces e Inter. Cores inspiradas no estilo de Sanzo Wada, adaptadas.
+    </p>
+  </div>
+</footer>
+</main>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="dados/brasil.js"></script>
+<script src="dados/br-cidades.js"></script>
+<script src="dados/geo/estados.js"></script>
+<script src="js/util.js"></script>
+<script src="js/brasil-dados.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/mapa-cidades.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/brasil.js"></script>
+<noscript><p style="padding:2rem;max-width:40rem">{{NOSCRIPT}}</p></noscript>
+</body>
+</html>

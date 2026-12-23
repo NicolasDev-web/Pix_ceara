@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como o Piauí usa o Pix</title>
+<meta name="description" content="Seis anos de Pix nos 224 municípios do Piauí: onde o dinheiro se concentra, onde o hábito se espalhou e como o comércio entrou.">
+<meta name="theme-color" content="#EEF3F0">
+<meta property="og:title" content="Como o Piauí usa o Pix">
+<meta property="og:description" content="Onde o dinheiro se concentra e onde o hábito se espalhou. Dados do Banco Central e do IBGE, cidade por cidade.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nicolasdev-web.github.io/Pix_ceara/pi/">
+<link rel="canonical" href="https://nicolasdev-web.github.io/Pix_ceara/pi/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+<a class="pular so-com-busca" href="#fim">Pular para a busca da sua cidade</a>
+<div class="progresso" aria-hidden="true"><i id="barra"></i></div>
+<div class="marca" aria-hidden="true">Pix no <em>Piauí</em></div>
+
+<main>
+<div class="story" id="story">
+
+  <!-- ============ PALCO (fica fixo; a cena muda com a rolagem) ============ -->
+  <div class="stage" aria-hidden="false">
+    <div class="stage-visual" id="palco">
+      <div class="layer" id="mapa"></div>
+      <svg class="layer chart" id="chart-cresc"></svg>
+      <svg class="layer chart" id="chart-fatias"></svg>
+
+      <div class="contador" id="contador" aria-hidden="true">
+        <div class="contador-num"><span id="contador-n">0</span><small>de <span data-v="nCidades"></span> cidades</small></div>
+        <div class="contador-txt" id="contador-txt"></div>
+      </div>
+      <div class="legenda" id="legenda" aria-hidden="true"></div>
+      <div class="legenda-cap" id="legenda-cap"></div>
+      <div class="tip" id="tip" role="status"></div>
+    </div>
+  </div>
+
+  <!-- ============ PASSOS (o texto que rola) ============ -->
+  <div class="steps">
+
+    <section class="step step-hero" data-scene="hero" aria-labelledby="t-hero">
+      <div class="card">
+        <p class="kicker">Reportagem de dados · Banco Central + IBGE</p>
+        <h1 id="t-hero">Como o Piauí usa o <em>Pix</em></h1>
+        <p class="lede" data-h="lede"></p>
+        <p class="dica"><span aria-hidden="true">↓</span> Role para ver</p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="abertura" aria-labelledby="t-abertura">
+      <div class="card">
+        <p class="kicker">Abertura · a escala</p>
+        <h2 id="t-abertura" data-h="tAbertura"></h2>
+        <p>Cada coluna do mapa é um município. Quanto mais alta, mais dinheiro entrou por Pix ali naquele mês.</p>
+        <dl class="stats">
+          <div><dt data-v="totalRec"></dt><dd>recebidos no mês</dd></div>
+          <div><dt data-v="pessoas"></dt><dd data-v="pessoasDd"></dd></div>
+          <div><dt data-v="empresas"></dt><dd data-v="empresasDd"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="step" data-scene="concentracao" aria-labelledby="t-conc">
+      <div class="card">
+        <p class="kicker">Parte 1 · Onde o dinheiro fica</p>
+        <h2 id="t-conc" data-h="tConc"></h2>
+        <p data-h="pConc"></p>
+        <figure class="waffle-fig">
+          <svg id="waffle" viewBox="0 0 218 218" role="img" aria-labelledby="waffle-t"></svg>
+          <figcaption id="waffle-t" data-h="waffleCap"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="step" data-scene="curioso" aria-labelledby="t-eus">
+      <div class="card">
+        <p class="kicker">Um detalhe curioso</p>
+        <h2 id="t-eus" data-h="tCur"></h2>
+        <p>São <b data-v="curPorMorador"></b> por morador. Na cidade mediana, <span data-v="medPorMorador"></span>. O Pix é contado na cidade do cadastro no banco, não onde a compra aconteceu. Por isso esse número provavelmente diz mais sobre onde empresas estão registradas do que sobre o consumo de quem mora ali.</p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="cresc" aria-labelledby="t-cresc">
+      <div class="card">
+        <p class="kicker">Parte 2 · Quanto cresceu</p>
+        <h2 id="t-cresc" data-h="tCresc"></h2>
+        <p>A linha compara <span data-v="mesIni"></span>, o primeiro mês completo do Pix, com <span data-v="mesRef"></span>, o mais recente completo.</p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="fatias" aria-labelledby="t-fatias">
+      <div class="card">
+        <p class="kicker">Parte 2 · Quanto cresceu</p>
+        <h2 id="t-fatias" data-h="tFatias"></h2>
+        <p data-h="pFatias"></p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="hab20" aria-labelledby="t-h20">
+      <div class="card">
+        <p class="kicker">Parte 3 · Onde já é rotina</p>
+        <h2 id="t-h20" data-h="tH20"></h2>
+        <p>Aqui medimos quantas pessoas fizeram ao menos um Pix no mês, a cada 100 moradores. Quanto mais escuro o verde, mais gente usando.</p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="hab25" aria-labelledby="t-h25">
+      <div class="card">
+        <p class="kicker">Parte 3 · Onde já é rotina</p>
+        <h2 id="t-h25" data-h="tH25"></h2>
+        <p data-h="pH25"></p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="hab26" aria-labelledby="t-h26">
+      <div class="card">
+        <p class="kicker">Parte 3 · Onde já é rotina</p>
+        <h2 id="t-h26" data-h="tH26"></h2>
+        <p data-h="pH26"></p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="emp" aria-labelledby="t-emp">
+      <div class="card">
+        <p class="kicker">Parte 4 · O comércio entrou?</p>
+        <h2 id="t-emp" data-h="tEmp"></h2>
+        <p data-h="pEmp"></p>
+      </div>
+    </section>
+
+    <section class="step step-fim" id="fim" data-scene="busca" aria-labelledby="t-fim">
+      <div class="card card-busca">
+        <p class="kicker">Agora é com você</p>
+        <h2 id="t-fim">Procure a sua cidade e compare</h2>
+        <label class="busca" for="cidade">Digite o nome de uma cidade do Piauí</label>
+        <div class="busca-linha">
+          <input id="cidade" type="text" list="lista-cidades" autocomplete="off" spellcheck="false">
+          <button id="sorteio" type="button" title="Escolher uma cidade ao acaso">Surpreenda-me</button>
+        </div>
+        <datalist id="lista-cidades"></datalist>
+        <div class="resultado" id="resultado" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="rodape">
+  <div class="rodape-in">
+    <h2>Como ler estes números</h2>
+    <ol class="cuidados">
+      <li><b>Valor de Pix não é venda nem renda.</b> Inclui transferências entre pessoas, como um pai que ajuda um filho.</li>
+      <li><b>A cidade é a do cadastro no banco</b>, não onde a compra aconteceu. Por isso algumas cidades pequenas parecem enormes.</li>
+      <li><b>"A cada 100 moradores"</b> divide as pessoas físicas que pagaram Pix no mês pela população de todas as idades, segundo o IBGE (<span data-v="popAno"></span>). Se a mesma pessoa aparecer em mais de um cadastro, ela pode ser contada mais de uma vez.</li>
+      <li><b>Meses incompletos ficam de fora:</b> novembro de 2020 (o Pix nasceu no dia 16) e <span data-v="mesParcial"></span>, que ainda não terminou.</li>
+      <li>Os dados do Banco Central são revisados de vez em quando. Esta página foi gerada em <span data-v="geradoEm"></span>.</li>
+    </ol>
+
+    <details class="tabela-d so-com-busca">
+      <summary>Ver a tabela com os <span data-v="nCidades"></span> municípios</summary>
+      <div class="tabela-wrap">
+        <table id="tabela">
+          <thead><tr>
+            <th scope="col"><button data-k="nome">Município</button></th>
+            <th scope="col"><button data-k="pop">Moradores</button></th>
+            <th scope="col"><button data-k="adoc">Pix a cada 100 moradores</button></th>
+            <th scope="col"><button data-k="rec">Valor recebido (R$ mi)</button></th>
+            <th scope="col"><button data-k="pj">Empresas recebendo</button></th>
+            <th scope="col"><button data-k="cresc">Empresas, em 12 meses</button></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+
+    <nav class="estados" aria-label="Outros estados">
+      <h2>Veja outros estados</h2>
+      <p class="estados-br"><a href="../">Brasil, todos os estados</a></p>
+      <ul><li><a href="../ac/">Acre</a></li><li><a href="../al/">Alagoas</a></li><li><a href="../ap/">Amapá</a></li><li><a href="../am/">Amazonas</a></li><li><a href="../ba/">Bahia</a></li><li><a href="../ce/">Ceará</a></li><li><a href="../df/">Distrito Federal</a></li><li><a href="../es/">Espírito Santo</a></li><li><a href="../go/">Goiás</a></li><li><a href="../ma/">Maranhão</a></li><li><a href="../mt/">Mato Grosso</a></li><li><a href="../ms/">Mato Grosso do Sul</a></li><li><a href="../mg/">Minas Gerais</a></li><li><a href="../pr/">Paraná</a></li><li><a href="../pb/">Paraíba</a></li><li><a href="../pa/">Pará</a></li><li><a href="../pe/">Pernambuco</a></li><li><a href="../pi/" aria-current="page">Piauí</a></li><li><a href="../rn/">Rio Grande do Norte</a></li><li><a href="../rs/">Rio Grande do Sul</a></li><li><a href="../rj/">Rio de Janeiro</a></li><li><a href="../ro/">Rondônia</a></li><li><a href="../rr/">Roraima</a></li><li><a href="../sc/">Santa Catarina</a></li><li><a href="../se/">Sergipe</a></li><li><a href="../sp/">São Paulo</a></li><li><a href="../to/">Tocantins</a></li></ul>
+    </nav>
+
+    <p class="creditos">
+      Fonte: <a href="https://dadosabertos.bcb.gov.br/dataset/pix">Banco Central do Brasil, Estatísticas do Pix</a> (Transações Pix por Município) e <a href="https://www.ibge.gov.br/">IBGE</a> (população, malha municipal e regiões metropolitanas, pelas APIs de dados do IBGE).
+      Feito com D3 e Three.js, fontes Fraunces e Inter. Cores inspiradas no estilo de Sanzo Wada, adaptadas.
+    </p>
+  </div>
+</footer>
+</main>
+
+<script src="../vendor/d3.min.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../dados/uf/pi.js"></script>
+<script src="../dados/geo/pi.js"></script>
+<script src="../js/util.js"></script>
+<script src="../js/dados.js"></script>
+<script src="../js/narrativa.js"></script>
+<script src="../js/mapa.js"></script>
+<script src="../js/graficos.js"></script>
+<script src="../js/app.js"></script>
+<noscript><p style="padding:2rem;max-width:40rem">Esta reportagem usa JavaScript para desenhar os mapas e gráficos. O texto principal: o Piauí recebeu cerca de R$ 20 bilhões por Pix em novembro de 2026, 46% em Teresina.</p></noscript>
+</body>
+</html>
