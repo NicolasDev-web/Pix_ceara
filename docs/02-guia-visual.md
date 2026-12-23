@@ -38,3 +38,8 @@ Na página do Brasil, as colunas são estados, e o mapa de adoção das 5.570 ci
 ## Celular
 
 Uma coluna. O mapa ou gráfico fica fixo na metade de cima da tela (56% da altura) e os cartões de texto sobem por baixo. O contador e a legenda do mapa ficam compactos.
+
+## Barra do topo e ranking
+
+- **Barra fixa** (`.topo`): fundo igual ao da página, nome do estado em Fraunces itálico verde e a parte atual sublinhada em dourado. A altura fica em `--topo-h`, e o palco desconta esse valor para nada ficar por baixo dela. No celular são duas linhas.
+- **Ranking** (página do Brasil): barras em verde e os três primeiros em dourado com contorno `#9A5E10`, também em negrito, para não depender só da cor. Todas as barras começam no zero.

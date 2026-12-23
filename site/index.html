@@ -11,7 +11,7 @@
   })();
 </script>
 <title>Como o Brasil usa o Pix</title>
-<meta name="description" content="Seis anos de Pix nos 27 estados e nas 5.571 cidades do Brasil: onde o dinheiro se concentra. onde o hábito se espalhou e como o comércio entrou.">
+<meta name="description" content="Seis anos de Pix nos 27 estados e nas 5.571 cidades do Brasil: onde o dinheiro se concentra, onde o hábito se espalhou e como o comércio entrou.">
 <meta name="theme-color" content="#EEF3F0">
 <meta property="og:title" content="Como o Brasil usa o Pix">
 <meta property="og:description" content="Onde o dinheiro se concentra e onde o hábito se espalhou. Os 27 estados e as 5.570 cidades, com dados do Banco Central e do IBGE.">
@@ -28,7 +28,36 @@
 <body class="pagina-brasil">
 <a class="pular" href="#fim">Pular para a busca da sua cidade</a>
 <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
-<div class="marca" aria-hidden="true">Pix no <em>Brasil</em></div>
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <div class="topo-estado">
+      <span class="topo-pix">Pix no</span>
+      <button type="button" class="topo-botao" id="topo-botao" aria-expanded="false" aria-controls="topo-painel"><span class="topo-nome">Brasil</span><span class="so-leitor">, trocar de estado</span></button>
+      
+    </div>
+    <nav class="topo-partes" id="topo-partes" aria-label="Partes da reportagem">
+      <a href="#cena=abertura" data-cenas="abertura concentracao curioso">Dinheiro</a>
+      <a href="#cena=cresc" data-cenas="cresc fatias">Crescimento</a>
+      <a href="#cena=hab20" data-cenas="hab20 hab25 hab26">Hábito</a>
+      <a href="#cena=emp" data-cenas="emp">Comércio</a>
+      <a href="#cena=ranking" data-cenas="ranking">Ranking</a>
+      <a href="#cena=busca" data-cenas="busca">Cidade</a>
+    </nav>
+  </div>
+  <nav class="topo-painel" id="topo-painel" aria-label="Escolher estado" hidden>
+    <label class="so-leitor" for="topo-busca">Buscar estado por nome ou sigla</label>
+    <input id="topo-busca" type="text" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Buscar estado por nome ou sigla">
+    <p class="topo-br"><a href="./" data-pagina aria-current="page">Brasil, visão geral</a></p>
+    <div class="topo-regioes">
+      <section><h2>Norte</h2><ul><li data-uf="AC" data-nome="Acre"><a href="ac/" data-pagina><b>AC</b> Acre</a></li><li data-uf="AP" data-nome="Amapá"><a href="ap/" data-pagina><b>AP</b> Amapá</a></li><li data-uf="AM" data-nome="Amazonas"><a href="am/" data-pagina><b>AM</b> Amazonas</a></li><li data-uf="PA" data-nome="Pará"><a href="pa/" data-pagina><b>PA</b> Pará</a></li><li data-uf="RO" data-nome="Rondônia"><a href="ro/" data-pagina><b>RO</b> Rondônia</a></li><li data-uf="RR" data-nome="Roraima"><a href="rr/" data-pagina><b>RR</b> Roraima</a></li><li data-uf="TO" data-nome="Tocantins"><a href="to/" data-pagina><b>TO</b> Tocantins</a></li></ul></section>
+      <section><h2>Nordeste</h2><ul><li data-uf="AL" data-nome="Alagoas"><a href="al/" data-pagina><b>AL</b> Alagoas</a></li><li data-uf="BA" data-nome="Bahia"><a href="ba/" data-pagina><b>BA</b> Bahia</a></li><li data-uf="CE" data-nome="Ceará"><a href="ce/" data-pagina><b>CE</b> Ceará</a></li><li data-uf="MA" data-nome="Maranhão"><a href="ma/" data-pagina><b>MA</b> Maranhão</a></li><li data-uf="PB" data-nome="Paraíba"><a href="pb/" data-pagina><b>PB</b> Paraíba</a></li><li data-uf="PE" data-nome="Pernambuco"><a href="pe/" data-pagina><b>PE</b> Pernambuco</a></li><li data-uf="PI" data-nome="Piauí"><a href="pi/" data-pagina><b>PI</b> Piauí</a></li><li data-uf="RN" data-nome="Rio Grande do Norte"><a href="rn/" data-pagina><b>RN</b> Rio Grande do Norte</a></li><li data-uf="SE" data-nome="Sergipe"><a href="se/" data-pagina><b>SE</b> Sergipe</a></li></ul></section>
+      <section><h2>Centro-Oeste</h2><ul><li data-uf="DF" data-nome="Distrito Federal"><a href="df/" data-pagina><b>DF</b> Distrito Federal</a></li><li data-uf="GO" data-nome="Goiás"><a href="go/" data-pagina><b>GO</b> Goiás</a></li><li data-uf="MT" data-nome="Mato Grosso"><a href="mt/" data-pagina><b>MT</b> Mato Grosso</a></li><li data-uf="MS" data-nome="Mato Grosso do Sul"><a href="ms/" data-pagina><b>MS</b> Mato Grosso do Sul</a></li></ul></section>
+      <section><h2>Sudeste</h2><ul><li data-uf="ES" data-nome="Espírito Santo"><a href="es/" data-pagina><b>ES</b> Espírito Santo</a></li><li data-uf="MG" data-nome="Minas Gerais"><a href="mg/" data-pagina><b>MG</b> Minas Gerais</a></li><li data-uf="RJ" data-nome="Rio de Janeiro"><a href="rj/" data-pagina><b>RJ</b> Rio de Janeiro</a></li><li data-uf="SP" data-nome="São Paulo"><a href="sp/" data-pagina><b>SP</b> São Paulo</a></li></ul></section>
+      <section><h2>Sul</h2><ul><li data-uf="PR" data-nome="Paraná"><a href="pr/" data-pagina><b>PR</b> Paraná</a></li><li data-uf="RS" data-nome="Rio Grande do Sul"><a href="rs/" data-pagina><b>RS</b> Rio Grande do Sul</a></li><li data-uf="SC" data-nome="Santa Catarina"><a href="sc/" data-pagina><b>SC</b> Santa Catarina</a></li></ul></section>
+    </div>
+    <p class="topo-vazio" id="topo-vazio" role="status"></p>
+  </nav>
+</header>
 
 <main>
 <div class="story" id="story">
@@ -59,7 +88,7 @@
         <p class="kicker">Reportagem de dados · Banco Central + IBGE</p>
         <h1 id="t-hero">Como o Brasil usa o <em>Pix</em></h1>
         <p class="lede" data-h="lede"></p>
-        <p class="dica"><span aria-hidden="true">↓</span> Role para ver, ou <a href="#estados">vá direto ao seu estado</a></p>
+        <p class="dica"><span aria-hidden="true">↓</span> Role para ver, <a href="#cena=ranking">pule para o ranking</a> ou <a href="#estados" data-abrir-estados>vá direto ao seu estado</a></p>
       </div>
     </section>
 
@@ -133,6 +162,23 @@
       </div>
     </section>
 
+    <section class="step" data-scene="ranking" aria-labelledby="t-rank">
+      <div class="card">
+        <p class="kicker">Ranking dos 27 estados</p>
+        <h2 id="t-rank" aria-live="polite"></h2>
+        <div class="rank-criterios" role="group" aria-label="Ordenar os estados por">
+          <button type="button" data-criterio="uso" aria-pressed="true">Uso</button>
+          <button type="button" data-criterio="valor" aria-pressed="false">Valor</button>
+          <button type="button" data-criterio="morador" aria-pressed="false">Por morador</button>
+          <button type="button" data-criterio="empresas" aria-pressed="false">Empresas</button>
+        </div>
+        <p class="rank-medida" id="rank-medida"></p>
+        <ol class="rank" id="rank"></ol>
+        <button type="button" class="rank-mais" id="rank-mais" aria-controls="rank" aria-expanded="false">Ver os 27 estados</button>
+        <p class="rank-nota" id="rank-nota"></p>
+      </div>
+    </section>
+
     <section class="step step-fim" id="fim" data-scene="busca" aria-labelledby="t-fim">
       <div class="card card-busca">
         <p class="kicker">Agora é com você</p>
@@ -146,7 +192,7 @@
         <div class="resultado" id="resultado" aria-live="polite"></div>
         <nav class="ufs" id="estados" aria-label="Estados">
           <p class="busca">Ou abra a reportagem de um estado:</p>
-          <ul><li><a href="ac/" title="Acre">AC</a></li><li><a href="al/" title="Alagoas">AL</a></li><li><a href="ap/" title="Amapá">AP</a></li><li><a href="am/" title="Amazonas">AM</a></li><li><a href="ba/" title="Bahia">BA</a></li><li><a href="ce/" title="Ceará">CE</a></li><li><a href="df/" title="Distrito Federal">DF</a></li><li><a href="es/" title="Espírito Santo">ES</a></li><li><a href="go/" title="Goiás">GO</a></li><li><a href="ma/" title="Maranhão">MA</a></li><li><a href="mt/" title="Mato Grosso">MT</a></li><li><a href="ms/" title="Mato Grosso do Sul">MS</a></li><li><a href="mg/" title="Minas Gerais">MG</a></li><li><a href="pr/" title="Paraná">PR</a></li><li><a href="pb/" title="Paraíba">PB</a></li><li><a href="pa/" title="Pará">PA</a></li><li><a href="pe/" title="Pernambuco">PE</a></li><li><a href="pi/" title="Piauí">PI</a></li><li><a href="rn/" title="Rio Grande do Norte">RN</a></li><li><a href="rs/" title="Rio Grande do Sul">RS</a></li><li><a href="rj/" title="Rio de Janeiro">RJ</a></li><li><a href="ro/" title="Rondônia">RO</a></li><li><a href="rr/" title="Roraima">RR</a></li><li><a href="sc/" title="Santa Catarina">SC</a></li><li><a href="se/" title="Sergipe">SE</a></li><li><a href="sp/" title="São Paulo">SP</a></li><li><a href="to/" title="Tocantins">TO</a></li></ul>
+          <ul><li><a href="ac/" title="Acre">AC</a></li><li><a href="al/" title="Alagoas">AL</a></li><li><a href="ap/" title="Amapá">AP</a></li><li><a href="am/" title="Amazonas">AM</a></li><li><a href="ba/" title="Bahia">BA</a></li><li><a href="ce/" title="Ceará">CE</a></li><li><a href="df/" title="Distrito Federal">DF</a></li><li><a href="es/" title="Espírito Santo">ES</a></li><li><a href="go/" title="Goiás">GO</a></li><li><a href="ma/" title="Maranhão">MA</a></li><li><a href="mt/" title="Mato Grosso">MT</a></li><li><a href="ms/" title="Mato Grosso do Sul">MS</a></li><li><a href="mg/" title="Minas Gerais">MG</a></li><li><a href="pa/" title="Pará">PA</a></li><li><a href="pb/" title="Paraíba">PB</a></li><li><a href="pr/" title="Paraná">PR</a></li><li><a href="pe/" title="Pernambuco">PE</a></li><li><a href="pi/" title="Piauí">PI</a></li><li><a href="rj/" title="Rio de Janeiro">RJ</a></li><li><a href="rn/" title="Rio Grande do Norte">RN</a></li><li><a href="rs/" title="Rio Grande do Sul">RS</a></li><li><a href="ro/" title="Rondônia">RO</a></li><li><a href="rr/" title="Roraima">RR</a></li><li><a href="sc/" title="Santa Catarina">SC</a></li><li><a href="sp/" title="São Paulo">SP</a></li><li><a href="se/" title="Sergipe">SE</a></li><li><a href="to/" title="Tocantins">TO</a></li></ul>
         </nav>
       </div>
     </section>
@@ -187,7 +233,7 @@
 
     <nav class="estados" aria-label="Estados">
       <h2>Reportagem de cada estado</h2>
-      <ul><li><a href="ac/">Acre</a></li><li><a href="al/">Alagoas</a></li><li><a href="ap/">Amapá</a></li><li><a href="am/">Amazonas</a></li><li><a href="ba/">Bahia</a></li><li><a href="ce/">Ceará</a></li><li><a href="df/">Distrito Federal</a></li><li><a href="es/">Espírito Santo</a></li><li><a href="go/">Goiás</a></li><li><a href="ma/">Maranhão</a></li><li><a href="mt/">Mato Grosso</a></li><li><a href="ms/">Mato Grosso do Sul</a></li><li><a href="mg/">Minas Gerais</a></li><li><a href="pr/">Paraná</a></li><li><a href="pb/">Paraíba</a></li><li><a href="pa/">Pará</a></li><li><a href="pe/">Pernambuco</a></li><li><a href="pi/">Piauí</a></li><li><a href="rn/">Rio Grande do Norte</a></li><li><a href="rs/">Rio Grande do Sul</a></li><li><a href="rj/">Rio de Janeiro</a></li><li><a href="ro/">Rondônia</a></li><li><a href="rr/">Roraima</a></li><li><a href="sc/">Santa Catarina</a></li><li><a href="se/">Sergipe</a></li><li><a href="sp/">São Paulo</a></li><li><a href="to/">Tocantins</a></li></ul>
+      <ul><li><a href="ac/">Acre</a></li><li><a href="al/">Alagoas</a></li><li><a href="ap/">Amapá</a></li><li><a href="am/">Amazonas</a></li><li><a href="ba/">Bahia</a></li><li><a href="ce/">Ceará</a></li><li><a href="df/">Distrito Federal</a></li><li><a href="es/">Espírito Santo</a></li><li><a href="go/">Goiás</a></li><li><a href="ma/">Maranhão</a></li><li><a href="mt/">Mato Grosso</a></li><li><a href="ms/">Mato Grosso do Sul</a></li><li><a href="mg/">Minas Gerais</a></li><li><a href="pa/">Pará</a></li><li><a href="pb/">Paraíba</a></li><li><a href="pr/">Paraná</a></li><li><a href="pe/">Pernambuco</a></li><li><a href="pi/">Piauí</a></li><li><a href="rj/">Rio de Janeiro</a></li><li><a href="rn/">Rio Grande do Norte</a></li><li><a href="rs/">Rio Grande do Sul</a></li><li><a href="ro/">Rondônia</a></li><li><a href="rr/">Roraima</a></li><li><a href="sc/">Santa Catarina</a></li><li><a href="sp/">São Paulo</a></li><li><a href="se/">Sergipe</a></li><li><a href="to/">Tocantins</a></li></ul>
     </nav>
 
     <p class="creditos">
@@ -210,6 +256,7 @@
 <script src="js/mapa-cidades.js"></script>
 <script src="js/graficos.js"></script>
 <script src="js/brasil.js"></script>
+<script src="js/topo.js"></script>
 <noscript><p style="padding:2rem;max-width:40rem">Esta reportagem usa JavaScript para desenhar os mapas e gráficos. O texto principal: o Brasil recebeu cerca de R$ 3,3 trilhões por Pix em novembro de 2026. Escolha um estado na lista do rodapé.</p></noscript>
 </body>
 </html>

@@ -135,8 +135,79 @@
     hab25: { cidades: 'ref12', mes: ref12, legenda: 'adocao', tipo: 'cidade' },
     hab26: { cidades: 'ref', mes: ref, legenda: 'adocao', tipo: 'cidade' },
     emp: { cam: { polar: 1.0, zoom: 1.12, azim: 0.2, y: 5, dx: -4 }, chao: new Map(), cols: colsEmp, legenda: 'emp', tipo: 'emp', rotulos: () => top3.map((u) => ({ id: u.sigla, texto: u.nome })) },
+    ranking: null, // depende do critério escolhido (ver o ranking, abaixo)
     busca: { cam: { polar: 0.15, zoom: 0.9, dx: -14, dz: -4 }, chao: chaoAdocaoUf, legenda: 'adocao', tipo: 'uf', busca: true },
   };
+
+  // ------------------------------------------------------------------ ranking dos estados
+  const recMorador = (u) => u.rec[ref] / u.pop;
+  // uma casa decimal, para não mostrar empates que não existem
+  const milMorador = (v) => `R$ ${fmtDec(v / 1e3, 1)} mil`;
+  const sinal1 = (v) => `${v >= 0 ? '+' : '−'}${fmtDec(Math.abs(v), 1)}%`;
+  const aCada100 = (v) => `${pct0(v)} a cada 100`;
+  const criterios = {
+    uso: {
+      valor: (u) => B.adocaoUf(u, ref), fmt: (v) => fmtDec(v, 1), medida: `Pessoas que fizeram Pix a cada 100 moradores, em ${V.mesRef}`,
+      titulo: (u, v) => `${esc(M(B.nomes(u).o))} é onde mais gente faz Pix: ${b(aCada100(v))} moradores`,
+      nota: () => `No país, são ${aCada100(adR)}.` + (puxa ? ` ${esc(M(B.nomes(adTop).o))} é puxado por ${esc(puxa.nome)}, com mais gente fazendo Pix com cadastro na cidade do que moradores.` : ''),
+      cena: { cam: { polar: 0.15, zoom: 0.9, dx: -14, dz: -4 }, chao: chaoAdocaoUf, legenda: 'adocao', tipo: 'uso' },
+    },
+    valor: {
+      valor: (u) => u.rec[ref], fmt: brl, medida: `Valor recebido por Pix em ${V.mesRef}`,
+      titulo: (u, v) => `${esc(M(B.nomes(u).o))} é quem mais recebe: ${b(brl(v))} no mês`,
+      nota: () => `É ${pct0(shareUf(topUf))}% dos ${brl(total)} do país. Estados com mais moradores tendem a ficar no alto; para comparar tamanhos diferentes, veja "Por morador".`,
+      cena: { cols: () => colsRanking('valor', ALTURA), legenda: 'valor', tipo: 'valor' },
+    },
+    morador: {
+      valor: recMorador, fmt: milMorador, medida: `Valor recebido por Pix dividido pelos moradores, em ${V.mesRef}`,
+      titulo: (u, v) => `${esc(M(B.nomes(u).o))} recebe mais por morador: ${b(milMorador(v))} no mês`,
+      nota: () => `No país, são ${milMorador(total / B.popTotal)}. Não é renda: inclui empresas e transferências, contadas na cidade do cadastro no banco.`,
+      cena: { cols: () => colsRanking('morador', 24), legenda: 'morador', tipo: 'morador' },
+    },
+    empresas: {
+      valor: B.crescEmpUf, fmt: sinal1, medida: `Crescimento do número de empresas recebendo Pix, de ${B.rotuloMes(ref12)} a ${V.mesRef}`,
+      titulo: (u, v) => `${esc(M(B.nomes(u).o))} é onde o número de empresas com Pix mais cresceu: ${b(sinal(v))} em um ano`,
+      nota: () => `No país, o crescimento foi de ${sinal(gBr)}.`,
+      cena: { cols: () => colsRanking('empresas', ALTURA_EMP), legenda: 'emp', tipo: 'emp' },
+    },
+  };
+  const ordenar = (k) => lazy('rk' + k, () => [...B.ufs].sort((a, c) => criterios[k].valor(c) - criterios[k].valor(a)));
+  const colsRanking = (k, altura) => lazy('cr' + k, () => {
+    const ord = ordenar(k), max = criterios[k].valor(ord[0]);
+    return new Map(ord.map((u, i) => [u.sigla, { h: (altura * Math.max(criterios[k].valor(u), 0)) / max, cor: i < 3 ? OURO : TEAL, larg: 1.5 }]));
+  });
+  let rankTudo = false;
+  const rankLista = $('#rank'), rankMais = $('#rank-mais'), nPrimeiros = estreito ? 5 : 10;
+  const rankLinhas = new Map(B.ufs.map((u) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="${u.sigla.toLowerCase()}/" title="Abrir a reportagem ${esc(B.nomes(u).do)}"><span class="r-pos"></span><span class="r-nome">${esc(u.nome)}</span><span class="r-barra"><i></i></span><span class="r-valor"></span></a>`;
+    return [u.sigla, li];
+  }));
+  function mostrarRanking(k) {
+    const c = criterios[k], ord = ordenar(k), max = c.valor(ord[0]);
+    const antes = new Map([...rankLinhas].map(([s, li]) => [s, li.isConnected && !li.hidden ? li.offsetTop : null]));
+    ord.forEach((u, i) => {
+      const li = rankLinhas.get(u.sigla), v = c.valor(u);
+      li.hidden = !rankTudo && i >= nPrimeiros;
+      li.classList.toggle('podio', i < 3);
+      li.querySelector('.r-pos').textContent = `${i + 1}º`;
+      li.querySelector('.r-valor').textContent = c.fmt(v);
+      li.querySelector('i').style.width = `${(100 * Math.max(v, 0)) / max}%`;
+      rankLista.appendChild(li);
+    });
+    // as linhas deslizam da posição antiga para a nova
+    if (!reduz) rankLinhas.forEach((li, s) => {
+      const y = antes.get(s);
+      if (li.hidden || y === null || y === li.offsetTop) return;
+      li.animate([{ transform: `translateY(${y - li.offsetTop}px)` }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    });
+    $('#t-rank').innerHTML = c.titulo(ord[0], max).replace(/R\$ ([\d,]+) /g, 'R$\u00a0$1\u00a0'); // não separa "R$" do número
+    $('#rank-medida').textContent = c.medida;
+    $('#rank-nota').textContent = '';
+    $('#rank-nota').insertAdjacentHTML('beforeend', c.nota());
+    document.querySelectorAll('[data-criterio]').forEach((bt) => bt.setAttribute('aria-pressed', bt.dataset.criterio === k));
+    cenas.ranking = { cam: { polar: 1.0, zoom: estreito ? 0.98 : 1.12, azim: 0.2, y: 5, dx: estreito ? 0 : -4 }, chao: new Map(), rotulos: () => ord.slice(0, 3).map((u) => ({ id: u.sigla, texto: u.nome })), ...c.cena };
+  }
 
   // ------------------------------------------------------------------ palco
   const palco = $('#palco');
@@ -154,6 +225,8 @@
     switch (c.tipo) {
       case 'valor': return `${nome}<br>${brl(u.rec[ref])} recebidos (${fmtDec(shareUf(u), 1)}% do país)<br><span>${pct0(popUf(u))}% dos moradores</span>`;
       case 'emp': return `${nome}<br>${sinal(B.crescEmpUf(u))} em 12 meses<br>${fmtInt(u.pj[ref12])} → ${fmtInt(u.pj[ref])} empresas`;
+      case 'uso': return `${nome}<br>${pct0(B.adocaoUf(u, ref))} a cada 100 moradores fizeram Pix`;
+      case 'morador': return `${nome}<br>${milMorador(recMorador(u))} por morador<br><span>${brl(u.rec[ref])} para ${U.popTxt(u.pop)} moradores</span>`;
       case 'uf': return `${nome}<br>${pct0(B.adocaoUf(u, ref))} a cada 100 moradores fizeram Pix<br><span>Clique para abrir o estado</span>`;
       default: return nome;
     }
@@ -208,7 +281,7 @@
       legenda.innerHTML = `<div class="leg-titulo">Pessoas que fizeram Pix a cada 100 moradores</div><div class="leg-rampa">${RAMPA.map((c, i) => `<span style="--c:${c}"><i></i><em>${rot[i]}</em></span>`).join('')}</div>`;
     }
     const alt = mapa.tipo === '3d' ? 'Altura da coluna' : 'Tamanho do círculo';
-    const caps = { valor: `${alt} = valor recebido por Pix em ${B.rotuloMes(ref)}`, emp: `${alt} = crescimento do número de empresas recebendo Pix em 12 meses` };
+    const caps = { morador: `${alt} = valor recebido por Pix por morador em ${B.rotuloMes(ref)}`, valor: `${alt} = valor recebido por Pix em ${B.rotuloMes(ref)}`, emp: `${alt} = crescimento do número de empresas recebendo Pix em 12 meses` };
     legendaCap.textContent = caps[tipo] || '';
     legendaCap.classList.toggle('on', !!caps[tipo]);
   }
@@ -247,7 +320,7 @@
     tip.classList.remove('on');
     if (c.cam) {
       const cam = { ...c.cam };
-      if (estreito && c.busca) Object.assign(cam, { zoom: 0.8, dx: 0, dz: -4 });
+      if (estreito && (c.busca || c.tipo === 'uso')) Object.assign(cam, { zoom: 0.8, dx: 0, dz: -4 });
       const r = window.MAPA.proporcao;
       if (cam.polar >= 0.5 && r > 0.9) { const f = Math.max(0.8, 1 - (r - 0.9) * 0.35); cam.zoom = (cam.zoom || 1) * f; cam.dx = (cam.dx || 0) * f; }
       const chao = new Map(typeof c.chao === 'function' ? c.chao() : c.chao);
@@ -342,6 +415,20 @@
   })();
 
   // ------------------------------------------------------------------ início
+  let criterio = 'uso';
+  mostrarRanking(criterio);
+  document.querySelectorAll('[data-criterio]').forEach((bt) => bt.addEventListener('click', () => {
+    criterio = bt.dataset.criterio;
+    mostrarRanking(criterio);
+    if (cenaAtual === 'ranking') { cenaAtual = null; definirCena('ranking'); }
+  }));
+  rankMais.addEventListener('click', () => {
+    rankTudo = !rankTudo;
+    rankMais.setAttribute('aria-expanded', rankTudo);
+    rankMais.textContent = rankTudo ? `Mostrar só os ${nPrimeiros} primeiros` : `Ver os ${B.ufs.length} estados`;
+    mostrarRanking(criterio);
+    if (!rankTudo) document.querySelector('[data-scene="ranking"]').scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
   construirGraficos();
   let adiar;
   addEventListener('resize', () => { clearTimeout(adiar); adiar = setTimeout(() => { construirGraficos(); const c = cenas[cenaAtual]; if (c && c.grafico) graficos[c.grafico].mostrar(); }, 250); });

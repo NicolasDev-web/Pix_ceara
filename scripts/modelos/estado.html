@@ -21,7 +21,7 @@
 <body>
 <a class="pular so-com-busca" href="#fim">Pular para a busca da sua cidade</a>
 <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
-<div class="marca" aria-hidden="true">{{MARCA}}</div>
+{{TOPO}}
 
 <main>
 <div class="story" id="story">
@@ -51,7 +51,7 @@
         <p class="kicker">Reportagem de dados · Banco Central + IBGE</p>
         <h1 id="t-hero">{{H1}}</h1>
         <p class="lede" data-h="lede"></p>
-        <p class="dica"><span aria-hidden="true">↓</span> Role para ver</p>
+        <p class="dica"><span aria-hidden="true">↓</span> Role para ver, ou <a href="#outros-estados" data-abrir-estados>escolha outro estado</a></p>
       </div>
     </section>
 
@@ -182,7 +182,7 @@
       </div>
     </details>
 
-    <nav class="estados" aria-label="Outros estados">
+    <nav class="estados" id="outros-estados" aria-label="Outros estados">
       <h2>Veja outros estados</h2>
       <p class="estados-br"><a href="{{BASE}}">Brasil, todos os estados</a></p>
       <ul>{{NAV_ESTADOS}}</ul>
@@ -206,6 +206,7 @@
 <script src="{{BASE}}js/mapa.js"></script>
 <script src="{{BASE}}js/graficos.js"></script>
 <script src="{{BASE}}js/app.js"></script>
+<script src="{{BASE}}js/topo.js"></script>
 <noscript><p style="padding:2rem;max-width:40rem">{{NOSCRIPT}}</p></noscript>
 </body>
 </html>

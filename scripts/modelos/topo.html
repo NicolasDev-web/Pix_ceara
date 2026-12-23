@@ -1,0 +1,25 @@
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <div class="topo-estado">
+      <span class="topo-pix">{{TOPO_PIX}}</span>
+      <button type="button" class="topo-botao" id="topo-botao" aria-expanded="false" aria-controls="topo-painel"><span class="topo-nome">{{TOPO_NOME}}</span><span class="so-leitor">, trocar de estado</span></button>
+      {{TOPO_SETAS}}
+    </div>
+    <nav class="topo-partes" id="topo-partes" aria-label="Partes da reportagem">
+      <a href="#cena=abertura" data-cenas="abertura concentracao curioso">Dinheiro</a>
+      <a href="#cena=cresc" data-cenas="cresc fatias">Crescimento</a>
+      <a href="#cena=hab20" data-cenas="hab20 hab25 hab26">Hábito</a>
+      <a href="#cena=emp" data-cenas="emp">Comércio</a>
+      {{TOPO_RANKING}}<a href="#cena=busca" data-cenas="busca">Cidade</a>
+    </nav>
+  </div>
+  <nav class="topo-painel" id="topo-painel" aria-label="Escolher estado" hidden>
+    <label class="so-leitor" for="topo-busca">Buscar estado por nome ou sigla</label>
+    <input id="topo-busca" type="text" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Buscar estado por nome ou sigla">
+    <p class="topo-br">{{TOPO_BRASIL}}</p>
+    <div class="topo-regioes">
+      {{TOPO_REGIOES}}
+    </div>
+    <p class="topo-vazio" id="topo-vazio" role="status"></p>
+  </nav>
+</header>

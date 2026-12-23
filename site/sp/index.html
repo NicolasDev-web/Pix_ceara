@@ -21,7 +21,35 @@
 <body>
 <a class="pular so-com-busca" href="#fim">Pular para a busca da sua cidade</a>
 <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
-<div class="marca" aria-hidden="true">Pix em <em>São Paulo</em></div>
+<header class="topo" id="topo">
+  <div class="topo-in">
+    <div class="topo-estado">
+      <span class="topo-pix">Pix em</span>
+      <button type="button" class="topo-botao" id="topo-botao" aria-expanded="false" aria-controls="topo-painel"><span class="topo-nome">São Paulo</span><span class="so-leitor">, trocar de estado</span></button>
+      <span class="topo-setas"><a href="../sc/" data-pagina title="Santa Catarina" aria-label="Estado anterior: Santa Catarina"><span aria-hidden="true">‹</span> SC</a><a href="../se/" data-pagina title="Sergipe" aria-label="Próximo estado: Sergipe">SE <span aria-hidden="true">›</span></a></span>
+    </div>
+    <nav class="topo-partes" id="topo-partes" aria-label="Partes da reportagem">
+      <a href="#cena=abertura" data-cenas="abertura concentracao curioso">Dinheiro</a>
+      <a href="#cena=cresc" data-cenas="cresc fatias">Crescimento</a>
+      <a href="#cena=hab20" data-cenas="hab20 hab25 hab26">Hábito</a>
+      <a href="#cena=emp" data-cenas="emp">Comércio</a>
+      <a href="#cena=busca" data-cenas="busca">Cidade</a>
+    </nav>
+  </div>
+  <nav class="topo-painel" id="topo-painel" aria-label="Escolher estado" hidden>
+    <label class="so-leitor" for="topo-busca">Buscar estado por nome ou sigla</label>
+    <input id="topo-busca" type="text" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Buscar estado por nome ou sigla">
+    <p class="topo-br"><a href="../" data-pagina>Brasil, visão geral</a></p>
+    <div class="topo-regioes">
+      <section><h2>Norte</h2><ul><li data-uf="AC" data-nome="Acre"><a href="../ac/" data-pagina><b>AC</b> Acre</a></li><li data-uf="AP" data-nome="Amapá"><a href="../ap/" data-pagina><b>AP</b> Amapá</a></li><li data-uf="AM" data-nome="Amazonas"><a href="../am/" data-pagina><b>AM</b> Amazonas</a></li><li data-uf="PA" data-nome="Pará"><a href="../pa/" data-pagina><b>PA</b> Pará</a></li><li data-uf="RO" data-nome="Rondônia"><a href="../ro/" data-pagina><b>RO</b> Rondônia</a></li><li data-uf="RR" data-nome="Roraima"><a href="../rr/" data-pagina><b>RR</b> Roraima</a></li><li data-uf="TO" data-nome="Tocantins"><a href="../to/" data-pagina><b>TO</b> Tocantins</a></li></ul></section>
+      <section><h2>Nordeste</h2><ul><li data-uf="AL" data-nome="Alagoas"><a href="../al/" data-pagina><b>AL</b> Alagoas</a></li><li data-uf="BA" data-nome="Bahia"><a href="../ba/" data-pagina><b>BA</b> Bahia</a></li><li data-uf="CE" data-nome="Ceará"><a href="../ce/" data-pagina><b>CE</b> Ceará</a></li><li data-uf="MA" data-nome="Maranhão"><a href="../ma/" data-pagina><b>MA</b> Maranhão</a></li><li data-uf="PB" data-nome="Paraíba"><a href="../pb/" data-pagina><b>PB</b> Paraíba</a></li><li data-uf="PE" data-nome="Pernambuco"><a href="../pe/" data-pagina><b>PE</b> Pernambuco</a></li><li data-uf="PI" data-nome="Piauí"><a href="../pi/" data-pagina><b>PI</b> Piauí</a></li><li data-uf="RN" data-nome="Rio Grande do Norte"><a href="../rn/" data-pagina><b>RN</b> Rio Grande do Norte</a></li><li data-uf="SE" data-nome="Sergipe"><a href="../se/" data-pagina><b>SE</b> Sergipe</a></li></ul></section>
+      <section><h2>Centro-Oeste</h2><ul><li data-uf="DF" data-nome="Distrito Federal"><a href="../df/" data-pagina><b>DF</b> Distrito Federal</a></li><li data-uf="GO" data-nome="Goiás"><a href="../go/" data-pagina><b>GO</b> Goiás</a></li><li data-uf="MT" data-nome="Mato Grosso"><a href="../mt/" data-pagina><b>MT</b> Mato Grosso</a></li><li data-uf="MS" data-nome="Mato Grosso do Sul"><a href="../ms/" data-pagina><b>MS</b> Mato Grosso do Sul</a></li></ul></section>
+      <section><h2>Sudeste</h2><ul><li data-uf="ES" data-nome="Espírito Santo"><a href="../es/" data-pagina><b>ES</b> Espírito Santo</a></li><li data-uf="MG" data-nome="Minas Gerais"><a href="../mg/" data-pagina><b>MG</b> Minas Gerais</a></li><li data-uf="RJ" data-nome="Rio de Janeiro"><a href="../rj/" data-pagina><b>RJ</b> Rio de Janeiro</a></li><li data-uf="SP" data-nome="São Paulo"><a href="../sp/" data-pagina aria-current="page"><b>SP</b> São Paulo</a></li></ul></section>
+      <section><h2>Sul</h2><ul><li data-uf="PR" data-nome="Paraná"><a href="../pr/" data-pagina><b>PR</b> Paraná</a></li><li data-uf="RS" data-nome="Rio Grande do Sul"><a href="../rs/" data-pagina><b>RS</b> Rio Grande do Sul</a></li><li data-uf="SC" data-nome="Santa Catarina"><a href="../sc/" data-pagina><b>SC</b> Santa Catarina</a></li></ul></section>
+    </div>
+    <p class="topo-vazio" id="topo-vazio" role="status"></p>
+  </nav>
+</header>
 
 <main>
 <div class="story" id="story">
@@ -51,7 +79,7 @@
         <p class="kicker">Reportagem de dados · Banco Central + IBGE</p>
         <h1 id="t-hero">Como São Paulo usa o <em>Pix</em></h1>
         <p class="lede" data-h="lede"></p>
-        <p class="dica"><span aria-hidden="true">↓</span> Role para ver</p>
+        <p class="dica"><span aria-hidden="true">↓</span> Role para ver, ou <a href="#outros-estados" data-abrir-estados>escolha outro estado</a></p>
       </div>
     </section>
 
@@ -182,10 +210,10 @@
       </div>
     </details>
 
-    <nav class="estados" aria-label="Outros estados">
+    <nav class="estados" id="outros-estados" aria-label="Outros estados">
       <h2>Veja outros estados</h2>
       <p class="estados-br"><a href="../">Brasil, todos os estados</a></p>
-      <ul><li><a href="../ac/">Acre</a></li><li><a href="../al/">Alagoas</a></li><li><a href="../ap/">Amapá</a></li><li><a href="../am/">Amazonas</a></li><li><a href="../ba/">Bahia</a></li><li><a href="../ce/">Ceará</a></li><li><a href="../df/">Distrito Federal</a></li><li><a href="../es/">Espírito Santo</a></li><li><a href="../go/">Goiás</a></li><li><a href="../ma/">Maranhão</a></li><li><a href="../mt/">Mato Grosso</a></li><li><a href="../ms/">Mato Grosso do Sul</a></li><li><a href="../mg/">Minas Gerais</a></li><li><a href="../pr/">Paraná</a></li><li><a href="../pb/">Paraíba</a></li><li><a href="../pa/">Pará</a></li><li><a href="../pe/">Pernambuco</a></li><li><a href="../pi/">Piauí</a></li><li><a href="../rn/">Rio Grande do Norte</a></li><li><a href="../rs/">Rio Grande do Sul</a></li><li><a href="../rj/">Rio de Janeiro</a></li><li><a href="../ro/">Rondônia</a></li><li><a href="../rr/">Roraima</a></li><li><a href="../sc/">Santa Catarina</a></li><li><a href="../se/">Sergipe</a></li><li><a href="../sp/" aria-current="page">São Paulo</a></li><li><a href="../to/">Tocantins</a></li></ul>
+      <ul><li><a href="../ac/">Acre</a></li><li><a href="../al/">Alagoas</a></li><li><a href="../ap/">Amapá</a></li><li><a href="../am/">Amazonas</a></li><li><a href="../ba/">Bahia</a></li><li><a href="../ce/">Ceará</a></li><li><a href="../df/">Distrito Federal</a></li><li><a href="../es/">Espírito Santo</a></li><li><a href="../go/">Goiás</a></li><li><a href="../ma/">Maranhão</a></li><li><a href="../mt/">Mato Grosso</a></li><li><a href="../ms/">Mato Grosso do Sul</a></li><li><a href="../mg/">Minas Gerais</a></li><li><a href="../pa/">Pará</a></li><li><a href="../pb/">Paraíba</a></li><li><a href="../pr/">Paraná</a></li><li><a href="../pe/">Pernambuco</a></li><li><a href="../pi/">Piauí</a></li><li><a href="../rj/">Rio de Janeiro</a></li><li><a href="../rn/">Rio Grande do Norte</a></li><li><a href="../rs/">Rio Grande do Sul</a></li><li><a href="../ro/">Rondônia</a></li><li><a href="../rr/">Roraima</a></li><li><a href="../sc/">Santa Catarina</a></li><li><a href="../sp/" aria-current="page">São Paulo</a></li><li><a href="../se/">Sergipe</a></li><li><a href="../to/">Tocantins</a></li></ul>
     </nav>
 
     <p class="creditos">
@@ -206,6 +234,7 @@
 <script src="../js/mapa.js"></script>
 <script src="../js/graficos.js"></script>
 <script src="../js/app.js"></script>
+<script src="../js/topo.js"></script>
 <noscript><p style="padding:2rem;max-width:40rem">Esta reportagem usa JavaScript para desenhar os mapas e gráficos. O texto principal: São Paulo recebeu cerca de R$ 1,3 trilhão por Pix em novembro de 2026, 60% em a cidade de São Paulo.</p></noscript>
 </body>
 </html>

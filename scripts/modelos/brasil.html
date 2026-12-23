@@ -28,7 +28,7 @@
 <body class="pagina-brasil">
 <a class="pular" href="#fim">Pular para a busca da sua cidade</a>
 <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
-<div class="marca" aria-hidden="true">Pix no <em>Brasil</em></div>
+{{TOPO}}
 
 <main>
 <div class="story" id="story">
@@ -59,7 +59,7 @@
         <p class="kicker">Reportagem de dados · Banco Central + IBGE</p>
         <h1 id="t-hero">Como o Brasil usa o <em>Pix</em></h1>
         <p class="lede" data-h="lede"></p>
-        <p class="dica"><span aria-hidden="true">↓</span> Role para ver, ou <a href="#estados">vá direto ao seu estado</a></p>
+        <p class="dica"><span aria-hidden="true">↓</span> Role para ver, <a href="#cena=ranking">pule para o ranking</a> ou <a href="#estados" data-abrir-estados>vá direto ao seu estado</a></p>
       </div>
     </section>
 
@@ -130,6 +130,23 @@
         <p class="kicker">Parte 4 · O comércio entrou?</p>
         <h2 id="t-emp" data-h="tEmp"></h2>
         <p data-h="pEmp"></p>
+      </div>
+    </section>
+
+    <section class="step" data-scene="ranking" aria-labelledby="t-rank">
+      <div class="card">
+        <p class="kicker">Ranking dos 27 estados</p>
+        <h2 id="t-rank" aria-live="polite"></h2>
+        <div class="rank-criterios" role="group" aria-label="Ordenar os estados por">
+          <button type="button" data-criterio="uso" aria-pressed="true">Uso</button>
+          <button type="button" data-criterio="valor" aria-pressed="false">Valor</button>
+          <button type="button" data-criterio="morador" aria-pressed="false">Por morador</button>
+          <button type="button" data-criterio="empresas" aria-pressed="false">Empresas</button>
+        </div>
+        <p class="rank-medida" id="rank-medida"></p>
+        <ol class="rank" id="rank"></ol>
+        <button type="button" class="rank-mais" id="rank-mais" aria-controls="rank" aria-expanded="false">Ver os 27 estados</button>
+        <p class="rank-nota" id="rank-nota"></p>
       </div>
     </section>
 
@@ -210,6 +227,7 @@
 <script src="js/mapa-cidades.js"></script>
 <script src="js/graficos.js"></script>
 <script src="js/brasil.js"></script>
+<script src="js/topo.js"></script>
 <noscript><p style="padding:2rem;max-width:40rem">{{NOSCRIPT}}</p></noscript>
 </body>
 </html>

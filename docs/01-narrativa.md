@@ -54,6 +54,7 @@ Mesma estrutura, com estados e regiões no lugar de capital e interior (`site/js
 | Parte 2b | "A fatia do Sudeste cresceu: de 51% para 57%" | Uma linha por região; a que mais mudou em dourado, todas com o nome na ponta |
 | Parte 3 | "Hoje, em 5.092 das 5.571 cidades, mais da metade dos moradores faz Pix todo mês" | Mapa plano das 5.570 cidades em três momentos, com contador |
 | Parte 4 | "Em um ano, 1,8 milhão de empresas passaram a receber Pix no Brasil" | Colunas de crescimento por estado, as três maiores em dourado |
+| Ranking | "Roraima é onde mais gente faz Pix: 93 a cada 100 moradores" (muda com o critério) | Lista dos 27 estados por uso, valor, valor por morador ou crescimento de empresas; o mapa acompanha, com os três primeiros nomeados |
 | Fim | "Procure a sua cidade ou escolha um estado" | Busca nacional (o cartão leva à página do estado) e a grade dos 27 estados |
 
 O achado nacional repete o do Ceará com um contraste mais forte: **o dinheiro se concentrou ainda mais** (o Sudeste foi de 51% para 57%), enquanto **o hábito se espalhou** (de 65 a 73 pessoas a cada 100 moradores, conforme a região).

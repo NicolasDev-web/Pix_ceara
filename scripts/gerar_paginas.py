@@ -9,12 +9,14 @@ Rode depois de scripts/coletar_dados.py. Só troca nomes e metadados: os número
 das cenas são calculados no navegador (site/js/dados.js e site/js/narrativa.js), a partir dos dados.
 """
 import html
+import unicodedata
 
-from comum import PASTA_DADOS, PASTA_SITE, RAIZ, UFS, ler_js
+from comum import PASTA_DADOS, PASTA_SITE, RAIZ, REGIOES, UFS, ler_js
 
 URL_SITE = "https://nicolasdev-web.github.io/Pix_ceara/"
 MODELO = RAIZ / "scripts" / "modelos" / "estado.html"
 MODELO_BR = RAIZ / "scripts" / "modelos" / "brasil.html"
+MODELO_TOPO = RAIZ / "scripts" / "modelos" / "topo.html"
 NUM = ["zero", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 
@@ -36,10 +38,54 @@ def reais_aprox(v):
     return f"R$ {v / 1e9:.0f} bilhões" if v >= 2e9 else f"R$ {v / 1e6:.0f} milhões"
 
 
+def sem_acento(s):
+    return "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c)).lower()
+
+
+def montar_topo(nav, base, atual=None):
+    """Barra fixa: menu dos estados por região, setas (só nos estados) e atalhos para as partes.
+
+    data-pagina marca os links que site/js/topo.js completa com a cena em que o leitor está.
+    """
+    def link(sigla, conteudo, extra=""):
+        marca = ' aria-current="page"' if sigla == atual else ""
+        return f'<a href="{base}{sigla.lower()}/" data-pagina{marca}{extra}>{conteudo}</a>'
+
+    regioes = []
+    for k, regiao in REGIOES.items():
+        itens = "".join(
+            f'<li data-uf="{s}" data-nome="{html.escape(nome)}">{link(s, f"<b>{s}</b> {html.escape(nome)}")}</li>'
+            for s, nome in nav if UFS[s]["regiao"] == k
+        )
+        regioes.append(f'<section><h2>{regiao}</h2><ul>{itens}</ul></section>')
+
+    setas = ""
+    if atual:
+        i = [s for s, _ in nav].index(atual)
+        (ant, nome_ant), (prox, nome_prox) = nav[i - 1], nav[(i + 1) % len(nav)]
+        seta_ant = link(ant, f'<span aria-hidden="true">‹</span> {ant}', f' title="{html.escape(nome_ant)}" aria-label="Estado anterior: {html.escape(nome_ant)}"')
+        seta_prox = link(prox, f'{prox} <span aria-hidden="true">›</span>', f' title="{html.escape(nome_prox)}" aria-label="Próximo estado: {html.escape(nome_prox)}"')
+        setas = f'<span class="topo-setas">{seta_ant}{seta_prox}</span>'
+
+    trocas = {
+        "{{TOPO_PIX}}": f"Pix {formas(UFS[atual])['no'].split(' ', 1)[0]}" if atual else "Pix no",
+        "{{TOPO_NOME}}": html.escape(UFS[atual]["nome"]) if atual else "Brasil",
+        "{{TOPO_SETAS}}": setas,
+        # o ranking dos estados só existe na página do Brasil
+        "{{TOPO_RANKING}}": "" if atual else '<a href="#cena=ranking" data-cenas="ranking">Ranking</a>\n      ',
+        "{{TOPO_BRASIL}}": f'<a href="{base or "./"}" data-pagina{"" if atual else " aria-current=\"page\""}>Brasil, visão geral</a>',
+        "{{TOPO_REGIOES}}": "\n      ".join(regioes),
+    }
+    topo = MODELO_TOPO.read_text(encoding="utf-8").strip()
+    for k, v in trocas.items():
+        topo = topo.replace(k, v)
+    return topo
+
+
 def main():
     modelo = MODELO.read_text(encoding="utf-8")
     nav = []
-    for sigla, u in sorted(UFS.items(), key=lambda kv: kv[1]["nome"]):
+    for sigla, u in sorted(UFS.items(), key=lambda kv: sem_acento(kv[1]["nome"])):
         nav.append((sigla, u["nome"]))
 
     for sigla, u in UFS.items():
@@ -80,7 +126,7 @@ def main():
             # o pôster do vídeo só existe para o Ceará
             "{{OG_IMAGEM}}": f'<meta property="og:image" content="{URL_SITE}video/poster.jpg">\n' if sigla == "CE" else "",
             "{{VIDEO}}": '<a href="{{BASE}}video/">Assista ao teaser de 24 segundos</a>.<br>\n      ' if sigla == "CE" else "",
-            "{{MARCA}}": f"Pix {f['no'].split(' ', 1)[0]} <em>{html.escape(u['nome'])}</em>",
+            "{{TOPO}}": montar_topo(nav, "../", sigla),
             "{{H1}}": f"Como {html.escape(f['o'])} usa o <em>Pix</em>",
             "{{DO_UF}}": html.escape(f["do"]),
             "{{NAV_ESTADOS}}": links,
@@ -107,13 +153,14 @@ def gerar_brasil(nav):
     ini = min(i for i, m in enumerate(meses) if m not in parciais)
     anos = NUM[round((ref - ini + 1) / 12)]
     total = sum(u["rec"][ref] or 0 for u in d["ufs"])
-    n = sum(u["n"] for u in d["ufs"])
+    milhar = f"{sum(u['n'] for u in d['ufs']):,}".replace(",", ".")
     a, mm = meses[ref].split("-")
     nomes = {s: n_ for s, n_ in nav}
     trocas = {
         "{{TITULO}}": "Como o Brasil usa o Pix",
-        "{{DESCRICAO}}": html.escape(f"{anos.capitalize()} anos de Pix nos 27 estados e nas {n:,} cidades do Brasil: onde o dinheiro se concentra, onde o hábito se espalhou e como o comércio entrou.".replace(",", ".")),
+        "{{DESCRICAO}}": html.escape(f"{anos.capitalize()} anos de Pix nos 27 estados e nas {milhar} cidades do Brasil: onde o dinheiro se concentra, onde o hábito se espalhou e como o comércio entrou."),
         "{{URL}}": URL_SITE,
+        "{{TOPO}}": montar_topo(nav, ""),
         "{{CODIGOS_UF}}": json.dumps({str(u["cod"]): s.lower() for s, u in UFS.items()}),
         "{{GRADE_UFS}}": "".join(f'<li><a href="{s.lower()}/" title="{html.escape(nome)}">{s}</a></li>' for s, nome in nav),
         "{{NAV_ESTADOS}}": "".join(f'<li><a href="{s.lower()}/">{html.escape(nome)}</a></li>' for s, nome in nav),

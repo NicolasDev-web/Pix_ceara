@@ -14,7 +14,7 @@ O projeto começou pelo Ceará, que continua com a sua reportagem, o teaser e o 
 
 | Nível | Endereço | O que mostra |
 |---|---|---|
-| **Brasil** | `/` | Panorama nacional: mapa 3D com uma coluna por estado, fatia de cada região, mapa plano das 5.570 cidades, busca de qualquer cidade e tabela dos 27 estados |
+| **Brasil** | `/` | Panorama nacional: mapa 3D com uma coluna por estado, fatia de cada região, mapa plano das 5.570 cidades, ranking dos 27 estados em quatro critérios, busca de qualquer cidade e tabela |
 | **Estado** | `/ce/`, `/sp/`, … | O mesmo roteiro da reportagem do Ceará, com os títulos escolhidos pelos números de cada estado |
 | **Cidade** | `/ce/#c=2304400` | Cartão da cidade dentro da página do estado: posição no ranking, comparação com o estado, linha do tempo e botão de compartilhar |
 
@@ -43,6 +43,7 @@ O contraste é o mesmo achado do Ceará em escala nacional: o **dinheiro está c
 
 - **Mapa 3D** (Three.js): uma coluna por estado (Brasil) ou por município (estados). A altura é um número, e o mapa se achata em mapa de cores quando a história pede comparação precisa. Chão e colunas são desenhados de uma vez só (3 chamadas de desenho por quadro), para aguentar os 853 municípios de Minas Gerais no celular.
 - **Mapa plano das 5.570 cidades** (canvas 2D) na página nacional, carregado depois que a página abre.
+- **Barra fixa no topo**: troca de estado de qualquer ponto da página (menu com busca e setas) e atalhos para as partes. Ao trocar de estado, a nova página abre na mesma parte.
 - **Gráficos animados** (D3): crescimento do Pix, fatia da capital e do interior (estados) e de cada região (Brasil).
 - **Títulos que se adaptam aos dados**: o roteiro é o mesmo em todos os estados, mas cada título é escolhido pelos números (por exemplo, "a fatia da capital encolheu" ou "cresceu"). As regras estão em [`docs/01-narrativa.md`](docs/01-narrativa.md).
 - **Todos os números do texto vêm dos dados**: nenhum valor é digitado à mão no HTML.
@@ -93,6 +94,7 @@ site/
     js/app.js                 cenas, rolagem, busca e tabela (estados)
     js/brasil-dados.js        cálculos da página do Brasil
     js/brasil.js              cenas, rolagem, busca e tabela (Brasil)
+    js/topo.js                barra fixa: menu de estados, setas e atalhos para as partes
     js/mapa.js                mapa 3D (Three.js) com plano B em SVG
     js/mapa-cidades.js        mapa plano das 5.570 cidades (canvas)
     js/graficos.js            gráficos 2D (D3)
@@ -103,7 +105,7 @@ site/
   vendor/, fonts/             D3, Three.js e fontes locais
   video/                      teaser de 24 s do Ceará (MP4 + página + pôster)
 scripts/                      coleta de dados, malhas e geração das páginas
-  modelos/                    modelos HTML das páginas
+  modelos/                    modelos HTML das páginas e da barra do topo
   video/                      código que gera o vídeo de divulgação do Ceará
 social/                       material de divulgação do Ceará: vídeo de 35 s, texto do post e carrossel
 .github/workflows/            publicação automática no GitHub Pages
