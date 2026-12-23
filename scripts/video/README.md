@@ -19,3 +19,14 @@ ffmpeg -framerate 30 -i quadros/f%05d.png -i trilha.wav \
 ```
 
 O resultado pronto está em `social/video/`.
+
+## Vídeo do Brasil: "Quais estados mais usam o Pix?" (4:5, 34,6 s)
+
+Em `brasil/`, no mesmo esquema: `video.html` (abertura, o tamanho, corrida de barras dos 27 estados por pessoas que fazem Pix a cada 100 moradores, pódio, "e o seu?", convite), `roteiro.json` (tempos e efeitos; `corrida` diz quando a corrida começa e termina dentro da cena 2), `musica.py` (arranjo para essas cenas) e `artes/` (as ilustrações). Os números vêm de `site/js/brasil-dados.js`.
+
+```
+node scripts/video/render.js scripts/video/brasil/video.html scripts/video/brasil/quadros
+python3 scripts/video/brasil/musica.py scripts/video/brasil/roteiro.json scripts/video/brasil/trilha.wav
+```
+
+Para montar, use o mesmo comando do ffmpeg acima, com `scripts/video/brasil/quadros/f%05d.png` e `scripts/video/brasil/trilha.wav`. O resultado pronto (vídeo, capa e texto do post) está em `social/video-brasil/`.

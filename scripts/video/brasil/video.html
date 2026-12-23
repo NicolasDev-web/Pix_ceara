@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>vídeo 4:5 — Quais estados mais usam o Pix?</title>
+<link rel="stylesheet" href="/site/css/fonts.css">
+<style>
+  :root { --fundo:#EEF3F0; --tinta:#14323A; --suave:#46636A; --teal:#0E8A7D; --tealt:#0B6F65; --ouro:#E8A33D; --ourot:#9A5E10; --claro:#A9D3CB; --chao:#DCE9E5; --creme:#FFF1D3; --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { width:1080px; height:1350px; overflow:hidden; background:var(--fundo); }
+  body { font-family:var(--sans); color:var(--tinta); -webkit-font-smoothing:antialiased; position:relative; }
+  .abs { position:absolute; }
+  #barra { position:absolute; left:0; top:0; height:8px; width:1080px; background:var(--ouro); transform-origin:left; transform:scaleX(0); }
+  #marca { left:80px; top:50px; font:500 34px/1 var(--serif); opacity:.88; }
+  #marca em { font-style:italic; color:var(--tealt); }
+  #fonte { left:80px; bottom:44px; font:500 24px/1 var(--sans); color:var(--suave); letter-spacing:.02em; }
+  .cena { position:absolute; inset:0; opacity:0; }
+  .k { font:700 26px/1 var(--sans); letter-spacing:.22em; text-transform:uppercase; color:var(--tealt); }
+  .h { font:600 76px/1.05 var(--serif); letter-spacing:-.012em; }
+  .h em { font-style:italic; font-weight:500; color:var(--tealt); }
+  .h b { font-weight:600; }
+  .p { font:400 38px/1.4 var(--sans); color:var(--suave); }
+  .num { font:600 200px/1 var(--serif); letter-spacing:-.03em; color:var(--tealt); }
+  .rv { will-change:opacity, transform; }
+  svg { display:block; overflow:visible; }
+  /* artes (geradas à parte); o creme segura o lugar enquanto a imagem não existe */
+  .arte { position:absolute; border-radius:28px; overflow:hidden; background:var(--creme); }
+  .arte img { display:block; width:100%; height:100%; object-fit:cover; transform-origin:50% 60%; }
+  /* corrida de barras */
+  #eixo span { position:absolute; top:0; transform:translateX(-50%); font:500 18px/1 var(--sans); color:var(--suave); }
+  #grade i { position:absolute; top:0; bottom:0; width:0; border-left:2px dashed #C9D9D4; }
+  #slots div { position:absolute; left:0; width:30px; height:33px; text-align:right; font:600 18px/33px var(--sans); color:#7C9399; font-variant-numeric:tabular-nums; }
+  .lin { position:absolute; left:0; top:0; width:920px; height:33px; will-change:transform; }
+  .lin b { position:absolute; left:44px; top:5px; font:700 21px/23px var(--sans); color:var(--tinta); }
+  .lin .nm { position:absolute; left:92px; top:6px; font:500 19px/22px var(--sans); color:var(--suave); white-space:nowrap; }
+  .lin .bar { position:absolute; left:320px; top:5px; height:23px; background:var(--teal); border-radius:0 5px 5px 0; }
+  .lin .val { position:absolute; top:5px; font:600 21px/23px var(--sans); color:var(--tealt); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .lin.ce::before { content:''; position:absolute; left:34px; right:-14px; top:0; bottom:0; background:rgba(232,163,61,.2); border-radius:8px; }
+  .lin.ce b, .lin.ce .nm { color:var(--ourot); font-weight:700; }
+  .lin.ce .val { color:var(--ourot); }
+  .lin.ce .bar { box-shadow:inset 0 0 0 3px var(--ourot); }
+  /* pódio */
+  .col { position:absolute; bottom:0; width:290px; text-align:center; }
+  .col .n { font:600 60px/1 var(--serif); letter-spacing:-.02em; color:var(--tealt); }
+  .col .nm { margin-top:6px; font:500 24px/1.1 var(--sans); color:var(--suave); white-space:nowrap; }
+  .col .bloco { margin-top:12px; background:var(--teal); border-radius:16px 16px 0 0; transform-origin:bottom; color:#fff; display:flex; align-items:flex-start; justify-content:center; gap:14px; padding-top:12px; }
+  .col .bloco i { font:600 italic 44px/44px var(--serif); }
+  .col .bloco .sg { font:700 24px/44px var(--sans); letter-spacing:.14em; opacity:.9; }
+  .col.um .bloco { background:var(--ouro); color:var(--tinta); }
+  .col.um .n { color:var(--ourot); }
+  #nota { font:400 23px/1.36 var(--sans); color:var(--suave); }
+  #nota b { font-weight:600; color:var(--tinta); }
+  /* e o seu? */
+  .mb { position:absolute; left:0; width:920px; height:110px; }
+  .mb .r { font:500 30px/1 var(--sans); color:var(--tinta); }
+  .mb .r b { font-weight:700; }
+  .mb .t { position:absolute; left:0; top:44px; height:48px; border-radius:0 8px 8px 0; }
+  .mb .v { position:absolute; top:44px; font:600 46px/48px var(--serif); white-space:nowrap; }
+  #chips { display:grid; grid-template-columns:repeat(9, 1fr); gap:10px; width:920px; }
+  .chip { height:56px; border-radius:12px; background:#fff; border:2px solid #C9D9D4; display:flex; align-items:center; justify-content:center; gap:8px; font:700 22px/1 var(--sans); color:var(--tinta); }
+  .chip small { font:600 16px/1 var(--sans); color:#7C9399; }
+  .chip.ce { background:var(--ouro); border-color:var(--ourot); }
+  .chip.ce small { color:var(--tinta); }
+  #pilula { background:var(--ouro); color:var(--tinta); font:800 46px/1 var(--sans); padding:30px 50px; border-radius:999px; box-shadow:0 16px 44px rgba(232,163,61,.35); display:inline-block; }
+</style>
+</head>
+<body>
+<div id="barra"></div>
+<div id="marca" class="abs">Pix no <em>Brasil</em></div>
+<div id="fonte" class="abs">Dados abertos · Banco Central e IBGE</div>
+
+<!-- 0 · título -->
+<div id="c0" class="cena">
+  <div class="abs k rv" id="c0k" style="left:80px;top:190px">Reportagem animada · 27 estados</div>
+  <div class="abs h rv" id="c0h" style="left:80px;top:244px;font-size:124px;line-height:1.01">Quais estados<br><em>mais usam</em> o Pix?</div>
+  <div class="abs p rv" id="c0p" style="left:80px;top:518px"></div>
+  <div class="arte rv" id="c0a" style="left:80px;top:604px;width:920px;height:620px"><img src="artes/arte-1.png" alt="" onerror="this.remove()"></div>
+</div>
+
+<!-- 1 · o tamanho -->
+<div id="c1" class="cena">
+  <div class="abs k rv" id="c1k" style="left:80px;top:170px">1 · O tamanho</div>
+  <div class="abs p rv" id="c1p" style="left:80px;top:232px;font-size:40px;color:var(--tinta)"></div>
+  <div class="abs num rv" id="c1n" style="left:74px;top:300px;font-size:190px"></div>
+  <svg id="g1" class="abs" style="left:80px;top:590px" width="920" height="640"></svg>
+  <div class="abs rv" id="c1v" style="left:215px;top:640px;font:600 54px/1.12 var(--serif);color:var(--ourot);background:var(--fundo);padding:10px 18px;border-radius:14px"></div>
+</div>
+
+<!-- 2 · corrida de barras -->
+<div id="c2" class="cena">
+  <div class="abs k rv" id="c2k" style="left:80px;top:150px">2 · Quem usa mais</div>
+  <div class="abs h rv" id="c2h" style="left:80px;top:192px;font-size:52px;width:600px">Pessoas que fazem Pix<br><em>a cada 100 moradores</em></div>
+  <div class="abs rv" id="c2m" style="right:80px;top:186px;font:600 96px/1 var(--serif);letter-spacing:-.02em;color:var(--tealt);text-align:right"></div>
+  <div class="abs rv" id="c2g" style="left:80px;top:316px;width:920px;height:930px">
+    <div id="eixo" class="abs" style="left:0;top:0;width:920px;height:20px"></div>
+    <div id="grade" class="abs" style="left:0;top:28px;width:920px;height:895px"></div>
+  </div>
+  <div id="slots" class="abs" style="left:80px;top:348px;width:30px;height:891px"></div>
+  <div id="corr" class="abs" style="left:80px;top:348px;width:920px;height:891px"></div>
+</div>
+
+<!-- 3 · pódio -->
+<div id="c3" class="cena">
+  <div class="abs k rv" id="c3k" style="left:80px;top:140px">3 · O pódio</div>
+  <div class="abs h rv" id="c3h" style="left:80px;top:178px;width:920px;font-size:60px"></div>
+  <div class="arte rv" id="c3a" style="left:80px;top:326px;width:920px;height:560px"><img src="artes/arte-2.png" alt="" onerror="this.remove()"></div>
+  <div id="pod" class="abs" style="left:80px;top:900px;width:920px;height:236px"></div>
+  <div class="abs rv" id="nota" style="left:80px;top:1150px;width:920px"></div>
+</div>
+
+<!-- 4 · e o seu? -->
+<div id="c4" class="cena">
+  <div class="abs k rv" id="c4k" style="left:80px;top:170px">4 · E o seu?</div>
+  <div class="abs h rv" id="c4h" style="left:80px;top:226px;width:920px"></div>
+  <div id="mbs" class="abs" style="left:80px;top:440px;width:920px;height:380px"></div>
+  <div class="abs h rv" id="c4p" style="left:80px;top:876px;width:920px;font-size:64px">Onde está o <em>seu estado</em>?</div>
+  <div id="chips" class="abs" style="left:80px;top:1000px"></div>
+</div>
+
+<!-- 5 · convite -->
+<div id="c5" class="cena">
+  <div class="abs h rv" id="c5h" style="left:80px;top:150px;width:920px;font-size:84px;line-height:1.04">Veja o ranking completo<br>e a <em>sua cidade</em></div>
+  <div class="arte rv" id="c5a" style="left:80px;top:360px;width:920px;height:600px"><img src="artes/arte-3.png" alt="" onerror="this.remove()"></div>
+  <div class="abs rv" id="c5b" style="left:80px;top:1000px"><span id="pilula">Link na publicação ↑</span></div>
+  <div class="abs rv" id="c5u" style="left:80px;top:1140px;font:600 34px/1 var(--sans);color:var(--tealt)">nicolasdev-web.github.io/Pix_ceara</div>
+</div>
+
+<script src="/site/vendor/d3.min.js"></script>
+<script src="/site/dados/brasil.js"></script>
+<script src="/site/dados/br-cidades.js"></script>
+<script src="/site/dados/geo/estados.js"></script>
+<script src="/site/js/util.js"></script>
+<script src="/site/js/brasil-dados.js"></script>
+<script>
+const BR = window.BR, U = window.UTIL, $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const eIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+let R = null; // roteiro (tempos compartilhados com a música)
+
+// ---------------------------------------------------------------- números (tudo calculado dos dados)
+const I0 = BR.ini, I1 = BR.ref, UFS = BR.ufs, NU = UFS.length;
+const ad = (u, i) => BR.adocaoUf(u, i);
+// ordem de cada mês: rk[i][k] = posição (0 = 1º) do estado k no mês i
+const rk = [];
+for (let i = I0; i <= I1; i++) {
+  const s = UFS.map((u, k) => k).sort((a, b) => (ad(UFS[b], i) - ad(UFS[a], i)) || UFS[a].sigla.localeCompare(UFS[b].sigla));
+  const r = new Array(NU); s.forEach((k, pos) => { r[k] = pos; }); rk[i] = r;
+}
+// ordem da corrida: a mesma conta sobre a média de 5 meses (a janela fecha nas pontas, então dez/2020 e
+// nov/2026 ficam com a ordem real). Assim estados quase empatados não trocam de lugar a cada mês.
+const adMedia = (u, i) => { const w = Math.min(2, i - I0, I1 - i); let s = 0; for (let j = -w; j <= w; j++) s += ad(u, i + j); return s / (2 * w + 1); };
+const rkC = [];
+for (let i = I0; i <= I1; i++) {
+  const s = UFS.map((u, k) => k).sort((a, b) => (adMedia(UFS[b], i) - adMedia(UFS[a], i)) || (rk[i][a] - rk[i][b]));
+  const r = new Array(NU); s.forEach((k, pos) => { r[k] = pos; }); rkC[i] = r;
+}
+const ordemRef = UFS.map((u, k) => k).sort((a, b) => rk[I1][a] - rk[I1][b]);
+const pos = (u) => rk[I1][UFS.indexOf(u)] + 1;
+const rank = ordemRef.map((k) => UFS[k]), lider = rank[0], ultimo = rank[NU - 1];
+const ce = BR.porSigla.get('CE'), rr = BR.porSigla.get('RR');
+const ord = (n) => `${n}º`;
+const dec = (v) => U.fmtDec(v, 1);
+// Roraima sem Pacaraima (mais cadastros que moradores)
+const pac = BR.cidades.find((c) => c.uf === 'RR' && U.semAcento(c.nome) === 'pacaraima');
+const rrSem = BR.cidades.filter((c) => c.uf === 'RR' && c !== pac);
+const rrSemV = 100 * rrSem.reduce((a, c) => a + (c.pf.ref || 0), 0) / rrSem.reduce((a, c) => a + c.pop, 0);
+const rrSemPos = 1 + UFS.filter((u) => u !== rr && ad(u, I1) > rrSemV).length;
+const mediaBr = BR.adocaoBr(I1);
+const vezes = Math.round(BR.recTotal(I1) / BR.recTotal(I0));
+
+// ---------------------------------------------------------------- 0 · título
+$('#c0p').textContent = `${BR.rotuloMesCurto(I0)} a ${BR.rotuloMesCurto(I1)}, estado por estado.`;
+
+// ---------------------------------------------------------------- 1 · gráfico de linha (dinheiro)
+$('#c1p').textContent = `Em ${BR.rotuloMes(I1)}, o Brasil recebeu por Pix`;
+$('#c1v').innerHTML = `${vezes} vezes mais<br><span style="font:400 32px/1.3 var(--sans);color:var(--suave)">que em ${BR.rotuloMesCurto(I0)}</span>`;
+const tri = (x) => `R$ ${U.fmtDec(x / 1e12, 2)} tri`;
+const serie = BR.serieMeses.map((i) => ({ i, v: BR.recTotal(i) }));
+const G = { l: 112, r: 8, t: 20, b: 52, w: 920, h: 640 };
+const yMax = Math.ceil(BR.recTotal(I1) / 5e11) * 5e11;                 // R$ 3,5 tri
+const gx = d3.scaleLinear([I0, I1], [G.l, G.w - G.r]);
+const gy = d3.scaleLinear([0, yMax], [540, 20]);
+(function () {
+  const g = d3.select('#g1');
+  d3.range(0, yMax + 1, 1e12).forEach((v) => {
+    g.append('line').attr('x1', G.l).attr('x2', G.w).attr('y1', gy(v)).attr('y2', gy(v)).attr('stroke', '#C9D9D4').attr('stroke-width', v === 0 ? 2 : 1);
+    g.append('text').attr('x', G.l - 14).attr('y', gy(v) + 8).attr('text-anchor', 'end').attr('font-size', 24).attr('fill', '#46636A').text(v ? `R$ ${U.fmtInt(v / 1e12)} tri` : '0');
+  });
+  for (let y = 2021; y <= 2026; y++) { const i = BR.meses.indexOf(`${y}-01`); if (i >= 0) g.append('text').attr('x', gx(i)).attr('y', 540 + 48).attr('text-anchor', 'middle').attr('font-size', 24).attr('fill', '#46636A').text(y); }
+  g.append('clipPath').attr('id', 'rev').append('rect').attr('id', 'revr').attr('x', 0).attr('y', -10).attr('height', 600).attr('width', 0);
+  const area = d3.area().curve(d3.curveMonotoneX).x((d) => gx(d.i)).y0(gy(0)).y1((d) => gy(d.v))(serie);
+  const linha = d3.line().curve(d3.curveMonotoneX).x((d) => gx(d.i)).y((d) => gy(d.v))(serie);
+  g.append('path').attr('d', area).attr('fill', '#0E8A7D').attr('fill-opacity', .17).attr('clip-path', 'url(#rev)');
+  g.append('path').attr('d', linha).attr('fill', 'none').attr('stroke', '#0E8A7D').attr('stroke-width', 6).attr('stroke-linejoin', 'round').attr('clip-path', 'url(#rev)');
+  g.append('circle').attr('id', 'ponta').attr('r', 13).attr('fill', '#E8A33D').attr('stroke', '#14323A').attr('stroke-width', 3);
+})();
+function pontaGrafico(p) { // p 0..1 -> posição da ponta sobre a série
+  const k = p * (serie.length - 1), a = Math.floor(k), b = Math.min(serie.length - 1, a + 1), f = k - a;
+  const v = serie[a].v + (serie[b].v - serie[a].v) * f, i = serie[a].i + (serie[b].i - serie[a].i) * f;
+  return [gx(i), gy(v)];
+}
+
+// ---------------------------------------------------------------- 2 · corrida de barras
+const LH = 33, BX = 320, BW = 540;                 // altura da linha, início e largura (100 a cada 100) da barra
+[0, 25, 50, 75, 100].forEach((v) => {
+  const x = BX + BW * v / 100;
+  $('#eixo').insertAdjacentHTML('beforeend', `<span style="left:${x}px">${v}</span>`);
+  $('#grade').insertAdjacentHTML('beforeend', `<i style="left:${x}px"></i>`);
+});
+for (let n = 0; n < NU; n++) $('#slots').insertAdjacentHTML('beforeend', `<div style="top:${n * LH}px">${n + 1}</div>`);
+const linhas = UFS.map((u, k) => {
+  const el = document.createElement('div');
+  el.className = 'lin' + (u === ce ? ' ce' : '');
+  el.innerHTML = `<b>${u.sigla}</b><span class="nm">${U.esc(u.nome)}</span><i class="bar"></i><span class="val"></span>`;
+  $('#corr').appendChild(el);
+  return { u, k, el, bar: el.querySelector('.bar'), val: el.querySelector('.val'), top5: rk[I1][k] < 5 };
+});
+// o CE fica por cima quando as linhas se cruzam
+linhas.find((l) => l.u === ce).el.style.zIndex = 2;
+// posição na tela: vai da ordem do mês a à do mês b (curva suave dentro do mês, sem saltos)
+const posEm = (k, m) => {
+  m = clamp(m, I0, I1); const a = Math.floor(m), b = Math.min(I1, a + 1), f = m - a, s = f * f * (3 - 2 * f);
+  return rkC[a][k] + (rkC[b][k] - rkC[a][k]) * s;
+};
+const valEm = (u, m) => { m = clamp(m, I0, I1); const a = Math.floor(m), b = Math.min(I1, a + 1), f = m - a; return ad(u, a) + (ad(u, b) - ad(u, a)) * f; };
+const corBar = d3.interpolateRgb('#0E8A7D', '#E8A33D'), corVal = d3.interpolateRgb('#0B6F65', '#9A5E10');
+
+// ---------------------------------------------------------------- 3 · pódio
+$('#c3h').innerHTML = `${lider.nome} lidera: <em>${U.fmtInt(ad(lider, I1))} a cada 100</em> moradores fazem Pix`;
+const POD = [{ u: rank[1], n: 2, x: 0, h: 96 }, { u: rank[0], n: 1, x: 315, h: 130 }, { u: rank[2], n: 3, x: 630, h: 68 }];
+POD.forEach((p) => {
+  $('#pod').insertAdjacentHTML('beforeend', `<div class="col${p.n === 1 ? ' um' : ''}" id="pod${p.n}" style="left:${p.x}px"><div class="n"></div><div class="nm">${U.esc(p.u.nome)}</div><div class="bloco" style="height:${p.h}px"><i>${ord(p.n)}</i><span class="sg">${p.u.sigla}</span></div></div>`);
+});
+$('#nota').innerHTML = `<b>Último: ${U.esc(ultimo.nome)}, ${dec(ad(ultimo, I1))}.</b> ${U.esc(rr.nome)} tem um caso à parte: em ${U.esc(pac.nome)}, na fronteira, há mais cadastros que moradores. Sem ${U.esc(pac.nome)}, ${rr.sigla} fica com ${dec(rrSemV)} a cada 100 e cairia para o ${ord(rrSemPos)} lugar.`;
+
+// ---------------------------------------------------------------- 4 · e o seu?
+$('#c4h').innerHTML = `${U.maiuscula(BR.nomes(ce).o)} está em <em>${ord(pos(ce))}</em>:<br>${dec(ad(ce, I1))} a cada 100`;
+const MB = [
+  { r: `<b>${ord(1)}</b> · ${U.esc(lider.nome)}`, v: ad(lider, I1), c: '#0E8A7D', tc: '#0B6F65' },
+  { r: 'Média do Brasil', v: mediaBr, c: '#A9D3CB', tc: '#46636A' },
+  { r: `<b>${ord(pos(ce))}</b> · ${U.esc(ce.nome)}`, v: ad(ce, I1), c: '#E8A33D', tc: '#9A5E10' },
+];
+const MBW = 780;
+MB.forEach((m, n) => { $('#mbs').insertAdjacentHTML('beforeend', `<div class="mb rv" id="mb${n}" style="top:${n * 126}px"><div class="r">${m.r}</div><i class="t" style="background:${m.c}"></i><span class="v" style="color:${m.tc}"></span></div>`); });
+ordemRef.forEach((k) => { const u = UFS[k]; $('#chips').insertAdjacentHTML('beforeend', `<div class="chip${u === ce ? ' ce' : ''}"><small>${ord(rk[I1][k] + 1)}</small>${u.sigla}</div>`); });
+const chips = [...document.querySelectorAll('#chips .chip')];
+
+// ---------------------------------------------------------------- utilitários de cena
+function cena(el, t, a, b, ent = .55, sai = .5, primeira = false, ultima = false) {
+  const lo = primeira ? 1 : eOut((t - a) / ent), hi = ultima ? 1 : 1 - eIO((t - (b - sai - .04)) / sai);
+  const o = clamp(Math.min(lo, hi)); el.style.opacity = o; el.style.visibility = o <= 0 ? 'hidden' : 'visible'; return o;
+}
+function rv(el, tl, d, dist = 34, dur = .8) { const k = eOut((tl - d) / dur); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dist}px)`; }
+function arte(el, tl, d) { // a arte entra com fade e um zoom leve que segue até o fim da cena
+  rv(el, tl, d, 30, .9); const img = el.querySelector('img');
+  if (img) img.style.transform = `scale(${1.07 - .07 * eOut((tl - d) / 3.2)})`;
+}
+
+// ---------------------------------------------------------------- linha do tempo
+window.setT = function (t) {
+  const S = R.secoes, D = R.duracao;
+  const ini = [S.c0, S.c1, S.c2, S.c3, S.c4, S.c5], fim = [S.c1, S.c2, S.c3, S.c4, S.c5, D];
+  $('#barra').style.transform = `scaleX(${clamp(t / D)})`;
+  ['c0', 'c1', 'c2', 'c3', 'c4', 'c5'].forEach((id, n) => cena($('#' + id), t, ini[n], fim[n], .5, .3, n === 0, n === 5));
+  let tl;
+  // ---- 0
+  tl = t - ini[0];
+  rv($('#c0k'), tl, .15); rv($('#c0h'), tl, .35, 44, 1); rv($('#c0p'), tl, .95); arte($('#c0a'), tl, .7);
+  // ---- 1
+  tl = t - ini[1];
+  rv($('#c1k'), tl, .1); rv($('#c1p'), tl, .25); rv($('#c1n'), tl, .45, 30, .9);
+  const cn = eOut((tl - .6) / 1.8);
+  $('#c1n').textContent = tri(BR.recTotal(I1) * cn);
+  const pg = eIO((tl - 1.2) / 2.6);
+  $('#revr').setAttribute('width', G.l + (G.w - G.l) * pg + 14);
+  const pp = pontaGrafico(pg); const ponta = $('#ponta'); ponta.setAttribute('cx', pp[0]); ponta.setAttribute('cy', pp[1]); ponta.style.opacity = pg > .01 ? 1 : 0;
+  rv($('#c1v'), tl, 3.7);
+  // ---- 2
+  tl = t - ini[2];
+  const C = R.corrida;
+  rv($('#c2k'), tl, .1); rv($('#c2h'), tl, .25, 30); rv($('#c2m'), tl, .4, 30); rv($('#c2g'), tl, .3, 0, .6);
+  const m = I0 + (I1 - I0) * clamp((tl - C.inicio) / (C.fim - C.inicio));
+  $('#c2m').textContent = BR.rotuloMesCurto(Math.round(m));
+  const ouro = eOut((tl - C.fim - .25) / .6);
+  $('#slots').style.opacity = clamp((tl - .3) / .6);
+  linhas.forEach((l) => {
+    const ent = eOut((tl - (.3 + rkC[I0][l.k] * .018)) / .5);
+    const v = valEm(l.u, m), y = posEm(l.k, m) * LH, w = BW * v / 100;
+    l.el.style.opacity = ent; l.el.style.transform = `translate(${(1 - ent) * 30}px, ${y}px)`;
+    l.bar.style.width = `${w}px`;
+    l.val.style.left = `${BX + w + 10}px`; l.val.textContent = dec(v);
+    const g = l.top5 ? ouro : 0;
+    l.bar.style.background = corBar(g); if (l.u !== ce) l.val.style.color = corVal(g);
+  });
+  // ---- 3
+  tl = t - ini[3];
+  const P = R.podio;
+  rv($('#c3k'), tl, .1); rv($('#c3h'), tl, .25, 36, .9); arte($('#c3a'), tl, .5);
+  [3, 2, 1].forEach((n, j) => {
+    const col = $('#pod' + n), d = P.blocos[j], kb = eOut((tl - d) / .6), u = rank[n - 1];
+    col.style.opacity = clamp((tl - d) / .25);
+    col.querySelector('.bloco').style.transform = `scaleY(${.04 + .96 * kb})`;
+    col.querySelector('.n').textContent = dec(ad(u, I1) * eOut((tl - d) / P.conta));
+    col.querySelector('.n').style.transform = `translateY(${(1 - kb) * 30}px)`;
+  });
+  rv($('#nota'), tl, 3.0, 24);
+  // ---- 4
+  tl = t - ini[4];
+  rv($('#c4k'), tl, .1); rv($('#c4h'), tl, .25, 36, .9); rv($('#c4p'), tl, 1.7, 30);
+  MB.forEach((b, n) => {
+    const d = .8 + n * .25, el = $('#mb' + n), kk = eOut((tl - d) / 1.0), w = MBW * b.v / 100 * kk;
+    rv(el, tl, d - .2, 20, .5);
+    el.querySelector('.t').style.width = `${w}px`;
+    const v = el.querySelector('.v'); v.style.left = `${w + 16}px`; v.textContent = dec(b.v * kk);
+  });
+  chips.forEach((c, n) => { const kc = eOut((tl - (2.0 + n * .03)) / .35); c.style.opacity = kc; c.style.transform = `scale(${.7 + .3 * kc})`; });
+  // ---- 5
+  tl = t - ini[5];
+  rv($('#c5h'), tl, .25, 40, 1); arte($('#c5a'), tl, .6); rv($('#c5b'), tl, 1.4, 30, .7); rv($('#c5u'), tl, 1.8);
+  const pil = $('#pilula'); const sc = 1 + .025 * Math.sin(Math.max(0, tl - 2.2) * 5); pil.style.transform = `scale(${sc})`;
+};
+// espera as fontes e as artes (as que faltarem caem no fundo creme)
+const imgs = [...document.querySelectorAll('.arte img')].map((im) => (im.complete ? Promise.resolve() : new Promise((ok) => { im.addEventListener('load', ok); im.addEventListener('error', ok); })));
+fetch('roteiro.json').then((r) => r.json()).then((j) => { R = j; Promise.all([document.fonts.ready, ...imgs]).then(() => { window.pronto = true; setT(0); }); });
+</script>
+</body>
+</html>

@@ -5,6 +5,8 @@ dados_brutos/
 .DS_Store
 scripts/video/quadros/
 scripts/video/*.wav
+scripts/video/brasil/quadros/
+scripts/video/brasil/*.wav
 
 # material local de referência e snapshots antigos (fora do repositório)
 carrosel/
