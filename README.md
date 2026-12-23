@@ -6,7 +6,7 @@
 
 O projeto começou pelo Ceará, que continua com a sua reportagem, o teaser e o material de divulgação.
 
-**[Ver a reportagem do Brasil](https://nicolasdev-web.github.io/Pix_ceara/)** · **[Ceará](https://nicolasdev-web.github.io/Pix_ceara/ce/)** · **[Assistir ao teaser do Ceará (24 s)](https://nicolasdev-web.github.io/Pix_ceara/video/)**
+**[Ver a reportagem do Brasil](https://nicolasdev-web.github.io/Pix_ceara/)** ([também no Vercel](https://pix-brasil.vercel.app)) · **[Ceará](https://nicolasdev-web.github.io/Pix_ceara/ce/)** · **[Assistir ao teaser do Ceará (24 s)](https://nicolasdev-web.github.io/Pix_ceara/video/)**
 
 [![Teaser de 24 segundos: clique para assistir](site/video/poster.jpg)](https://nicolasdev-web.github.io/Pix_ceara/video/)
 
@@ -106,8 +106,10 @@ site/
   video/                      teaser de 24 s do Ceará (MP4 + página + pôster)
 scripts/                      coleta de dados, malhas e geração das páginas
   modelos/                    modelos HTML das páginas e da barra do topo
-  video/                      código que gera o vídeo de divulgação do Ceará
-social/                       material de divulgação do Ceará: vídeo de 35 s, texto do post e carrossel
+  video/                      código que gera os vídeos de divulgação (o do Brasil fica em brasil/)
+social/                       material de divulgação
+  video/, carrossel/          Ceará: vídeo de 35 s, texto do post e carrossel
+  video-brasil/               Brasil: vídeo do ranking dos estados e texto do post
 .github/workflows/            publicação automática no GitHub Pages
 docs/                         ficha do projeto, narrativa, guia visual, referências e dados
 ```
@@ -147,7 +149,11 @@ O site é publicado automaticamente no **GitHub Pages** a cada push na `main`, p
 - Ceará: <https://nicolasdev-web.github.io/Pix_ceara/ce/>
 - Teaser em vídeo: <https://nicolasdev-web.github.io/Pix_ceara/video/>
 
-A pasta `site/` também pode ser publicada na Vercel ou na Netlify (diretório raiz: `site`).
+O site também está no **Vercel**, em <https://pix-brasil.vercel.app>. Lá a publicação é manual, a partir da pasta `site/`:
+
+```bash
+cd site && npx vercel deploy --prod
+```
 
 ## Créditos e licenças de terceiros
 

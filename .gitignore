@@ -13,3 +13,7 @@ carrosel/
 *.zip
 # slides do carrossel em PNG (~6 MB cada): o PDF e a prévia já estão no repositório
 social/carrossel/0*.png
+
+# vínculo local com o projeto no Vercel
+.vercel/
+.env*.local
