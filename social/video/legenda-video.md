@@ -11,7 +11,7 @@ Fortaleza tem 28% dos moradores e recebe 49% de todo o dinheiro que passa por Pi
 
 Fiz uma reportagem animada com dados abertos do Banco Central e do IBGE. Dá para ver o mapa 3D, os gráficos e buscar a sua cidade para comparar com o resto do estado.
 
-Teste você mesmo: https://nicolasdev-web.github.io/Pix_ceara
+Teste você mesmo: https://pix-brasil.vercel.app
 
 Qual cidade você vai procurar primeiro?
 

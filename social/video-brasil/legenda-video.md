@@ -13,7 +13,7 @@ Um detalhe: o número de Roraima é inflado por Pacaraima, na fronteira com a Ve
 
 Fiz uma corrida animada dos 27 estados com dados abertos do Banco Central e do IBGE. No site dá para ver o mapa 3D, os gráficos e buscar a sua cidade.
 
-Veja onde está o seu estado: https://nicolasdev-web.github.io/Pix_ceara
+Veja onde está o seu estado: https://pix-brasil.vercel.app
 
 Em que posição você achou que o seu estado estaria?
 

@@ -13,7 +13,7 @@ import unicodedata
 
 from comum import PASTA_DADOS, PASTA_SITE, RAIZ, REGIOES, UFS, ler_js
 
-URL_SITE = "https://nicolasdev-web.github.io/Pix_ceara/"
+URL_SITE = "https://pix-brasil.vercel.app/"
 MODELO = RAIZ / "scripts" / "modelos" / "estado.html"
 MODELO_BR = RAIZ / "scripts" / "modelos" / "brasil.html"
 MODELO_TOPO = RAIZ / "scripts" / "modelos" / "topo.html"

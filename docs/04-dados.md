@@ -18,7 +18,7 @@ python3 scripts/coletar_malhas.py    # mapas
 python3 scripts/gerar_paginas.py     # páginas do Brasil e dos estados
 ```
 
-Os dois coletores aceitam `--cache`, que reaproveita as respostas guardadas em `dados_brutos/` (fora do git). Para publicar, a pasta `site/` é estática (GitHub Pages, Vercel, Netlify).
+Os dois coletores aceitam `--cache`, que reaproveita as respostas guardadas em `dados_brutos/` (fora do git). Para publicar, a pasta `site/` é estática (hoje no Vercel).
 
 ## Arquivos gerados
 

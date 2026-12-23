@@ -6,9 +6,9 @@
 
 O projeto começou pelo Ceará, que continua com a sua reportagem, o teaser e o material de divulgação.
 
-**[Ver a reportagem do Brasil](https://nicolasdev-web.github.io/Pix_ceara/)** ([também no Vercel](https://pix-brasil.vercel.app)) · **[Ceará](https://nicolasdev-web.github.io/Pix_ceara/ce/)** · **[Assistir ao teaser do Ceará (24 s)](https://nicolasdev-web.github.io/Pix_ceara/video/)**
+**[Ver a reportagem do Brasil](https://pix-brasil.vercel.app/)** · **[Ceará](https://pix-brasil.vercel.app/ce/)** · **[Assistir ao teaser do Ceará (24 s)](https://pix-brasil.vercel.app/video/)**
 
-[![Teaser de 24 segundos: clique para assistir](site/video/poster.jpg)](https://nicolasdev-web.github.io/Pix_ceara/video/)
+[![Teaser de 24 segundos: clique para assistir](site/video/poster.jpg)](https://pix-brasil.vercel.app/video/)
 
 ## Três níveis de leitura
 
@@ -110,7 +110,6 @@ scripts/                      coleta de dados, malhas e geração das páginas
 social/                       material de divulgação
   video/, carrossel/          Ceará: vídeo de 35 s, texto do post e carrossel
   video-brasil/               Brasil: vídeo do ranking dos estados e texto do post
-.github/workflows/            publicação automática no GitHub Pages
 docs/                         ficha do projeto, narrativa, guia visual, referências e dados
 ```
 
@@ -143,17 +142,15 @@ Detalhes, fórmulas e as armadilhas encontradas (o parâmetro `DataBase` da API 
 
 ## Publicar
 
-O site é publicado automaticamente no **GitHub Pages** a cada push na `main`, pelo workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml), que envia a pasta `site/` como está (sem build):
-
-- Brasil: <https://nicolasdev-web.github.io/Pix_ceara/>
-- Ceará: <https://nicolasdev-web.github.io/Pix_ceara/ce/>
-- Teaser em vídeo: <https://nicolasdev-web.github.io/Pix_ceara/video/>
-
-O site também está no **Vercel**, em <https://pix-brasil.vercel.app>. Lá a publicação é manual, a partir da pasta `site/`:
+O site fica no **Vercel**. A publicação é manual e envia a pasta `site/` como está (sem build):
 
 ```bash
 cd site && npx vercel deploy --prod
 ```
+
+- Brasil: <https://pix-brasil.vercel.app/>
+- Ceará: <https://pix-brasil.vercel.app/ce/>
+- Teaser em vídeo: <https://pix-brasil.vercel.app/video/>
 
 ## Créditos e licenças de terceiros
 

@@ -12,7 +12,7 @@ E tem um mistério: Eusébio, com 84 mil moradores, recebeu mais Pix que Caucaia
 
 Montei essa reportagem com dados abertos do Banco Central e do IBGE: mapa 3D, 184 cidades e uma busca para você comparar a sua.
 
-👉 Explore: https://nicolasdev-web.github.io/Pix_ceara/
+👉 Explore: https://pix-brasil.vercel.app/
 
 Qual cidade você vai procurar primeiro?
 
